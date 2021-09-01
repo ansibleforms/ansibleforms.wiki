@@ -5,18 +5,18 @@ The application use environment variables and a single forms.json file, which de
 # Forms.json
 The forms.json file is validated against a json scheme and needs to be very precise.  This documentation breaks down the format piece by piece.
 The json format contains out of 3 major parts
-```json
+```javascript
 {
-    "categories": [],
-    "roles": [],
-    "forms": []
+    "categories": [...],
+    "roles": [...],
+    "forms": [...]
 }
 ```
 ## Categories
-Categories is a list of objects, each containing a **name** and **icon** property.  The idea is to visually group forms together.
+Categories is a list of category objects, each containing a **name** and **icon** property.  The idea is to visually group forms together.
 The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.com).
 The "Default" category is mandatory and is automatically used for forms missing the categories property.
-```json
+```javascript
 "categories": [
     {
         "name": "Default",
@@ -34,7 +34,7 @@ The "Default" category is mandatory and is automatically used for forms missing 
 ```
 ## Roles
 Roles is a list, each containing a role name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with local/ or ldap/.  The role "public" with an empty "groups" array is mandatory to allow public access.
-```json
+```javascript
 "roles": [
     {
         "name": "admin",
@@ -57,7 +57,7 @@ Roles is a list, each containing a role name and a list of groups.  The idea is 
 ```
 ## Forms
 The forms part is a list of form objects.
-```json
+```javascript
 "forms": [...]
 ```
 ### Form object
@@ -73,31 +73,20 @@ A form object can have following properties :
 * **inventory** : (optional), defines an optional inventory file to pass to ansible or awx
 * **tags** : (optional), defines a comma separated list of tags to pass to ansible or awx
 * **fields** : a list of field objects
-```json
+```javascript
 "forms": [
     {
         "name": "Create a vm",
-        "roles": ["vmware"],
+        "roles": ["vmware"],                            // reference to roles defined earlier
         "description": "Create a new virtual machine",
-        "tileClass": "has-background-success-light",
-        "categories": ["demo","provisioning"],
-        "type": "ansible",
-        "playbook": "playbook_vm_create.yml",
-        "inventory": "inventory.yml",
-        "tags": "vm,create",
-        "fields": [...]
-    },
-    {
-        "name": "Delete of vm",
-        "roles": ["vmware"],
-        "description": "Delete a virtual machine",
-        "tileClass": "has-background-danger",
-        "categories": ["demo","decommissioning"],
-        "type": "awx",
-        "template": "vm delete",
-        "inventory": "inventory.yml",
-        "tags": "vm,delete",
-        "fields": [...]
+        "tileClass": "has-background-success-light",    // a bulma background color style
+        "categories": ["demo","provisioning"],          // reference to categories defined earlier
+        "type": "ansible",                              // awx or ansible
+        "playbook": "playbook_vm_create.yml",           // playbook to launch (if type = ansible)
+        "template": "vm_create",                        // template to launch (if type = awx)
+        "inventory": "inventory.yml",                   // optional ansible inventory file
+        "tags": "vm,create",                            // optional ansible tags (comma separated)
+        "fields": [...]                                 // list of field objects
     }
 ]
 ```
