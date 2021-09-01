@@ -1,4 +1,6 @@
-Welcome to the ansibleforms wiki!
+# Intro
+The ansibleforms webapplication is a very lightweight frontend GUI to launch ansible playbooks or awx templates.  The form fields result in extravars.
+The application use environment variables and a single forms.json file, which describes the forms.
 
 # Forms.json
 The forms.json file is validated against a json scheme and needs to be very precise.  This documentation breaks down the format piece by piece.
@@ -56,16 +58,58 @@ Roles is a list, each containing a role name and a list of groups.  The idea is 
 ## Forms
 The forms part is a list of form objects.
 ```json
-"forms": []
+"forms": [...]
 ```
 ### Form object
 A form object can have following properties :
-* name : a name
-* description : a friendly description.  Keep it short though, it's not meant as help file.
-* roles : a list of roles, defined the roles section, to define who has access
-* categories : (optional) a list of categories, defined in the categories section, to define how to group the forms.  Note that a form can be part of multiple categories, so you can group them from several angles if needed.
-* tileClass : (optional) the forms are visualized as "tiles" which you can give a bulma background color. [https://bulma.io](https://bulma.io/documentation/helpers/color-helpers/).  Bulma is a css framework that is used to visualize the web application.
-* type : **awx** or **ansible** : you can choose to run a playbook with vanilla ansible, or you can choose to invoke an awx template.
-* playbook : (only if type = ansible), the playbook yaml file
-* template : (only if type = awx), the awx template name
-* inventory : optional 
+* **name** : a name
+* **description** : a friendly description.  Keep it short though, it's not meant as help file
+* **roles** : a list of roles, defined the roles section, to define who has access
+* **categories** : (optional) a list of categories, defined in the categories section, to define how to group the forms.  Note that a form can be part of multiple categories, so you can group them from several angles if needed
+* **tileClass** : (optional) the forms are visualized as "tiles" which you can give a bulma background color. [https://bulma.io](https://bulma.io/documentation/helpers/color-helpers/).  Bulma is a css framework that is used to visualize the web application
+* **type** : **awx** or **ansible** : you can choose to run a playbook with vanilla ansible, or you can choose to invoke an awx template
+* **playbook** : (only if type = ansible), the playbook yaml file
+* **template** : (only if type = awx), the awx template name
+* **inventory** : (optional), defines an optional inventory file to pass to ansible or awx
+* **tags** : (optional), defines a comma separated list of tags to pass to ansible or awx
+* **fields** : a list of field objects
+```json
+"forms": [
+    {
+        "name": "Create a vm",
+        "roles": ["vmware"],
+        "description": "Create a new virtual machine",
+        "tileClass": "has-background-success-light",
+        "categories": ["demo","provisioning"],
+        "type": "ansible",
+        "playbook": "playbook_vm_create.yml",
+        "inventory": "inventory.yml",
+        "tags": "vm,create",
+        "fields": [...]
+    },
+    {
+        "name": "Delete of vm",
+        "roles": ["vmware"],
+        "description": "Delete a virtual machine",
+        "tileClass": "has-background-danger",
+        "categories": ["demo","decommissioning"],
+        "type": "awx",
+        "template": "vm delete",
+        "inventory": "inventory.yml",
+        "tags": "vm,delete",
+        "fields": [...]
+    }
+]
+```
+### Field object
+A field object can have following properties :
+* **element**: input, select, expression
+* **type**: depending on the element value, the type can be different.
+   * element = input -> text, password, number, radio, checkbox
+   * element = select -> enum, query
+   * element = expression -> no type property
+* **name**: name of the field
+* **label**: the label of the field (friendly name)
+* **placeholder** : the placeholder, an optional short inline help message
+* **help** : a help message below the field
+
