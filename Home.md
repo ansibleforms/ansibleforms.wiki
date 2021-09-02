@@ -7,19 +7,19 @@ The forms.json file is validated against a json scheme and needs to be very prec
 The json format contains out of 3 major parts
 ```javascript
 {
-    "categories": [...],
-    "roles": [...],
-    "forms": [...]
+    "categories": [...],  // a list of category objects
+    "roles": [...],       // a list of role objects
+    "forms": [...]        // a list of form objects
 }
 ```
-## Categories
-Categories is a list of category objects, each containing a **name** and **icon** property.  The idea is to visually group forms together.
+## Category object
+A category contains a **name** and **icon** property.  The idea is to visually group forms together.
 The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.com).
-The "Default" category is mandatory and is automatically used for forms missing the categories property.
+**_The "Default" category is mandatory and is automatically used for forms missing the categories property_**.
 ```javascript
-"categories": [
+    /* example categories */
     {
-        "name": "Default",
+        "name": "Default",      // the Default role is mandatory
         "icon": "fa-bars"
     },
     {
@@ -30,12 +30,11 @@ The "Default" category is mandatory and is automatically used for forms missing 
         "name": "Decommissioning",
         "icon": "fa-trash-alt"
     }
-]
 ```
-## Roles
-Roles is a list, each containing a role name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with local/ or ldap/.  The role "public" with an empty "groups" array is mandatory to allow public access.
+## Role object
+A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with local/ or ldap/.  The role "public" with an empty "groups" array is mandatory to allow public access.
 ```javascript
-"roles": [
+    /* example roles */
     {
         "name": "admin",
         "groups": [
@@ -50,55 +49,55 @@ Roles is a list, each containing a role name and a list of groups.  The idea is 
         ]
     },
     {
-        "name": "public",
+        "name": "public",          // the public role is mandatory
         "groups": []
     }
-],
 ```
-## Forms
-The forms part is a list of form objects.
+## Form object
+A form object describes a form.
+### Ansible form
 ```javascript
-"forms": [...]
-```
-### Form object
-A form object can have following properties :
-* **name** : a name
-* **description** : a friendly description.  Keep it short though, it's not meant as help file
-* **roles** : a list of roles, defined the roles section, to define who has access
-* **categories** : (optional) a list of categories, defined in the categories section, to define how to group the forms.  Note that a form can be part of multiple categories, so you can group them from several angles if needed
-* **tileClass** : (optional) the forms are visualized as "tiles" which you can give a bulma background color. [https://bulma.io](https://bulma.io/documentation/helpers/color-helpers/).  Bulma is a css framework that is used to visualize the web application
-* **type** : **awx** or **ansible** : you can choose to run a playbook with vanilla ansible, or you can choose to invoke an awx template
-* **playbook** : (only if type = ansible), the playbook yaml file
-* **template** : (only if type = awx), the awx template name
-* **inventory** : (optional), defines an optional inventory file to pass to ansible or awx
-* **tags** : (optional), defines a comma separated list of tags to pass to ansible or awx
-* **fields** : a list of field objects
-```javascript
-"forms": [
+    /* a form example for ansible
     {
-        "name": "Create a vm",
-        "roles": ["vmware"],                            // reference to roles defined earlier
-        "description": "Create a new virtual machine",
-        "tileClass": "has-background-success-light",    // a bulma background color style
-        "categories": ["demo","provisioning"],          // reference to categories defined earlier
-        "type": "ansible",                              // awx or ansible
-        "playbook": "playbook_vm_create.yml",           // playbook to launch (if type = ansible)
-        "template": "vm_create",                        // template to launch (if type = awx)
-        "inventory": "inventory.yml",                   // optional ansible inventory file
-        "tags": "vm,create",                            // optional ansible tags (comma separated)
-        "fields": [...]                                 // list of field objects
+        "name":         "Create a vm",
+        "roles":        ["vmware"],                       // reference to roles defined earlier
+        "description":  "Create a new virtual machine",
+        "tileClass":    "has-background-success-light",   // a bulma background color style (https://bulma.io)
+        "categories":   ["demo","provisioning"],          // reference to categories defined earlier
+        "type":         "ansible",                        // type is awx or ansible
+        "playbook":     "playbook_vm.yml",                // playbook to launch (only if type = ansible)
+        "inventory":    "inventory.yml",                  // optional ansible inventory file
+        "tags":         "vm,create",                      // optional ansible tags (comma separated)
+        "fields":       [...]                             // list of field objects
     }
-]
 ```
-### Field object
-A field object can have following properties :
-* **element**: input, select, expression
-* **type**: depending on the element value, the type can be different.
-   * element = input -> text, password, number, radio, checkbox
-   * element = select -> enum, query
-   * element = expression -> no type property
-* **name**: name of the field
-* **label**: the label of the field (friendly name)
-* **placeholder** : the placeholder, an optional short inline help message
-* **help** : a help message below the field
+### AWX form
+```javascript
+    /* a form example for awx
+    {
+        "name":        "Delete a vm",
+        "roles":       ["vmware"],                       // reference to roles defined earlier
+        "description": "Delete a new virtual machine",
+        "tileClass":   "has-background-danger",          // a bulma background color style (https://bulma.io)
+        "categories":  ["demo","decommissioning"],       // reference to categories defined earlier
+        "type":        "awx",                            // type is awx or ansible
+        "template":    "template_vm",                    // template to launch (only if type = awx)
+        "inventory":   "inventory.yml",                  // optional ansible inventory file
+        "tags":        "vm,delete",                      // optional ansible tags (comma separated)
+        "fields":      [...]                             // list of field objects
+    }
+```
+## Field object
+A field object describes a field in a form.  Depending on the field element and type, several properties are required or optional.
+Currently the following fields are supported :
+* **Text**       : a text field
+* **Number**     : a numeric field
+* **Password**   : a password field
+* **Checkbox**   : a checkbox field (true/false)
+* **Radio**      : a list of radiobutton options
+* **Enum**       : a dropdown box of predefined values
+* **Query**      : a dropdown box based on a SQL query
+* **Expression** : a javascript expression
+### Text field
+
 
