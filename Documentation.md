@@ -297,3 +297,84 @@ The properties are self explanatory.
     "expression":"Math.PI"     // reference anything javascript has to offer
 }
 ```
+### Dependencies
+You can make field dependent on others (make the visible/invisible)
+```javascript
+{
+    "type":"checkbox",
+    "name":"createstorage",
+    "label":"Storage",
+    "default":true,
+    "placeholder":"Create Storage ?"
+},
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select name from storage.cluster",
+    "name":"cluster_name",
+    "label":"Select a cluster",
+    "default":"cluster1",
+    "required":true,
+    "dependencies":[                   // add a list of dependencies
+      {
+        "name":"createstorage",        // reference field it depends on
+        "values":[true]                // values of the reference field that are valid
+      }
+    ]
+}
+```
+### Grouping field
+Using the group-property you can group fields together
+```javascript
+{
+    "type":"checkbox",
+    "name":"createstorage",
+    "label":"Storage",
+    "group":"Choices",                    // add field to group "Choices"
+    "default":true,
+    "placeholder":"Create Storage ?"
+},
+{
+    "type":"checkbox",
+    "name":"showcmdb",
+    "label":"Cmdb",
+    "group":"Choices",                    // add field to group "Choices"
+    "default":false,
+    "placeholder":"Show CMDB information ?"
+}
+```
+### Modelling fields
+You can decide the structure of the json-result by specifying the "model" property.
+```javascript
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select name from cmdb.city",
+    "name":"city_name",
+    "label":"Select a city",
+    "default":"Amsterdam",
+    "required":true,
+    "model":"cmdb.city",                  // this field will be exported as object cmdb.city / "cmdb":{"city":"value"}
+    "group":"CMDB"
+]
+},
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
+    "name":"datacenter_name",
+    "label":"Select a datacenter",
+    "default":"",
+    "required":true,
+    "model":"cmdb.datacenter",           // this field will be exported as object cmdb.datacenter/ "cmdb":{"datacenter":"value"}
+    "group":"CMDB"
+}
+```
+Together these two fields will become
+```javascript
+"cmdb":{
+   "city":"_cityvalue_",
+   "datacenter":"_datacentervalue_"
+}
+```
+
