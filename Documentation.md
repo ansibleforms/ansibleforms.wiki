@@ -347,11 +347,9 @@ Using the group-property you can group fields together
 You can decide the structure of the json-result by specifying the "model" property.
 ```javascript
 {
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select name from cmdb.city",
+    "type":"text",
     "name":"city_name",
-    "label":"Select a city",
+    "label":"City",
     "default":"Amsterdam",
     "required":true,
     "model":"cmdb.city",                  // this field will be exported as object cmdb.city / "cmdb":{"city":"value"}
@@ -359,11 +357,9 @@ You can decide the structure of the json-result by specifying the "model" proper
 ]
 },
 {
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
+    "type":"text",
     "name":"datacenter_name",
-    "label":"Select a datacenter",
+    "label":"Datacenter",
     "default":"",
     "required":true,
     "model":"cmdb.datacenter",           // this field will be exported as object cmdb.datacenter/ "cmdb":{"datacenter":"value"}
@@ -375,6 +371,34 @@ Together these two fields will become
 "cmdb":{
    "city":"_cityvalue_",
    "datacenter":"_datacentervalue_"
+}
+```
+### cascaded dropdowns
+Using the $(_fieldname_) placeholders you can create cascaded dropdown fields
+The example below will show datacenters that below the selected city
+```javascript
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select name from cmdb.city",
+    "name":"city_name",
+    "label":"Select a city",
+    "default":"Amsterdam",
+    "required":true,
+    "model":"cmdb.city",
+    "group":"CMDB"
+]
+},
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
+    "name":"datacenter_name",
+    "label":"Select a datacenter",
+    "default":"",
+    "required":true,
+    "model":"cmdb.datacenter",
+    "group":"CMDB"
 }
 ```
 
