@@ -1,0 +1,299 @@
+# Environment variables
+These are the environment variables required for the AnsibleForms node.js application
+```ini
+# default node variables
+PORT=8000
+
+# path of the forms.json file, best is to put this on a persistent volume
+# so it can be externalized in case this app is containerized
+FORMS_PATH=/srv/ansible_forms/ansibleforms/server/persistent/forms.json
+
+# logging setting
+# options are error,warn,info,http,verbose,debug,silly
+LOG_LEVEL=silly
+LOG_ERRORPATH=/root/ansible_forms_error.log
+LOG_PATH=/var/log/ansible_forms.log
+LOG_CONSOLE_LEVEL=silly
+
+# secure api with Json Web Tokens using token secret
+ACCESS_TOKEN_SECRET=MyAccessTokenSecret
+ACCESS_TOKEN_EXPIRATION=5m
+ACCESS_TOKEN_REFRESH_EXPIRATION=72h
+
+# ldap
+LDAP_SERVER=172.16.0.32
+LDAP_PORT=389
+LDAP_BIND_USER_DN=cn=administrator,cn=Users,dc=domain,dc=local
+LDAP_BIND_USER_PASSWORD=MyLdapPassword
+LDAP_SEARCH_BASE=ou=Home,dc=domain,dc=local
+LDAP_USERNAME_ATTRIBUTE=sAMAccountName
+
+# connect to AWX
+AWX_HOST=http://172.16.50.1
+AWX_TOKEN=MyAwxAccessToken
+
+# connect to local ansible
+ANSIBLE_PATH=/bin/ansible
+
+# database connection for local user authentication
+DB_AUTH_NAME=Mysql server authentication
+DB_AUTH_HOST=172.16.50.1
+DB_AUTH_USER=root
+DB_AUTH_PASSWORD=MySqlRootPassword
+
+# custom database connections
+# the name parts "CONN1","CONN2", ... are the connection names used in the forms.json file to assign an SQL connection to a query field.
+# custom database connection for queries ; sample 1
+DB_CONN1_NAME=Mysql server 1
+DB_CONN1_TYPE=MySql
+DB_CONN1_HOST=172.16.50.1
+DB_CONN1_USER=root
+DB_CONN1_PASSWORD=MySqlServerPassword
+
+# custom database connection for queries ; sample 2
+DB_CONN2_NAME=Mysql server 2
+DB_CONN2_TYPE=MySql
+DB_CONN2_HOST=172.16.50.1
+DB_CONN2_USER=root
+DB_CONN2_PASSWORD=MySqlServerPassword
+```
+
+# Forms.json
+The forms.json file is validated against a json scheme and needs to be very precise.  This documentation breaks down the format piece by piece.
+The json format contains out of 3 major parts
+```javascript
+{
+    "categories": [...],  // a list of category objects
+    "roles": [...],       // a list of role objects
+    "forms": [...]        // a list of form objects
+}
+```
+## Category object
+A category contains a **name** and **icon** property.  The idea is to visually group forms together.
+The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.com).
+**_The "Default" category is mandatory and is automatically used for forms missing the categories property_**.
+```javascript
+    /* example categories */
+    {
+        "name": "Default",      // the Default role is mandatory
+        "icon": "fa-bars"
+    },
+    {
+        "name": "Provisioning",
+        "icon": "fa-pencil"
+    },
+    {
+        "name": "Decommissioning",
+        "icon": "fa-trash-alt"
+    }
+```
+## Role object
+A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with local/ or ldap/.  The role "public" with an empty "groups" array is mandatory to allow public access.
+```javascript
+    /* example roles */
+    {
+        "name": "admin",
+        "groups": [
+            "local/admins",
+            "ldap/Domain Admins"
+        ]
+    },
+    {
+        "name": "operator",
+        "groups": [
+            "local/operators"
+        ]
+    },
+    {
+        "name": "public",          // the public role is mandatory
+        "groups": []
+    }
+```
+## Form object
+A form object describes a form.
+### Ansible form
+```javascript
+    /* a form example for ansible
+    {
+        "name":         "Create a vm",
+        "roles":        ["vmware"],                       // reference to roles defined earlier
+        "description":  "Create a new virtual machine",
+        "tileClass":    "has-background-success-light",   // a bulma background color style (https://bulma.io)
+        "categories":   ["demo","provisioning"],          // reference to categories defined earlier
+        "type":         "ansible",                        // type is awx or ansible
+        "playbook":     "playbook_vm.yml",                // playbook to launch (only if type = ansible)
+        "inventory":    "inventory.yml",                  // optional ansible inventory file
+        "tags":         "vm,create",                      // optional ansible tags (comma separated)
+        "fields":       [...]                             // list of field objects
+    }
+```
+### AWX form
+```javascript
+    /* a form example for awx
+    {
+        "name":        "Delete a vm",
+        "roles":       ["vmware"],                       // reference to roles defined earlier
+        "description": "Delete a new virtual machine",
+        "tileClass":   "has-background-danger",          // a bulma background color style (https://bulma.io)
+        "categories":  ["demo","decommissioning"],       // reference to categories defined earlier
+        "type":        "awx",                            // type is awx or ansible
+        "template":    "template_vm",                    // template to launch (only if type = awx)
+        "inventory":   "inventory.yml",                  // optional ansible inventory file
+        "tags":        "vm,delete",                      // optional ansible tags (comma separated)
+        "fields":      [...]                             // list of field objects
+    }
+```
+## Field object
+A field object describes a field in a form.  Depending on the field element and type, several properties are required or optional.
+Currently the following fields are supported :
+* **Text**       : a text field
+* **Number**     : a numeric field
+* **Password**   : a password field
+* **Checkbox**   : a checkbox field (true/false)
+* **Radio**      : a list of radiobutton options
+* **Enum**       : a dropdown box of predefined values
+* **Query**      : a dropdown box based on a SQL query
+* **Expression** : a javascript expression
+
+The properties are self explanatory.
+
+### Text field
+```javascript
+{
+    "type":"text",
+    "name":"username",
+    "label":"Username",
+    "default":"ansibleguy",
+    "placeholder":"type a username",
+    "required":true,
+    "minLength":4,
+    "maxLength":10,
+    "regex":"^[a-zA-Z]*$",
+    "regexDescription":"Must be alpha numeric",
+    "icon":"fa-user",
+    "help":"A help message"
+}
+```
+### Number field
+```javascript
+{
+    "type":"number",
+    "name":"numberfield",
+    "label":"Number",
+    "default":"1",
+    "required":true,
+    "minValue":0,
+    "maxValue":10,
+    "help":"A help message"
+}  
+```
+### Password field
+```javascript
+{
+    "type":"password",
+    "name":"password",
+    "label":"Password",
+    "default":"",
+    "required":true,
+    "minLength":8,
+    "maxLength":20,
+    "regex":"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\\$%\\^&\\*])",
+    "regexDescription":"Must contain at least 1 numeric, 1 special, 1 upper and 1 lower character",
+    "icon":"fa-lock"
+},
+{
+    "type":"password",
+    "name":"password_verify",
+    "label":"Verify Password",
+    "default":"",
+    "sameAs":"password",         // sameas-validation : value must be the same as the field 'password'
+    "icon":"fa-lock"
+}
+```
+### enum field
+```javascript
+{
+    "type":"enum",
+    "name":"country",
+    "label":"Country",
+    "default":"belgium",
+    "values":["belgium","netherlands"],
+    "required":true
+}
+```
+### multi enum field
+```javascript
+{
+    "type":"enum",
+    "name":"languages",
+    "label":"Languages",
+    "default":[],                   // multi enum returns an array, so default must be array too
+    "values":["english","dutch","french","spanish","german","swedish","chinese"],
+    "multiple":true,
+    "size":4,
+    "required":true,
+    "icon":"fa-flag",
+    "help":"You can select multiple languages if you want !"
+}
+```
+### radio field
+```javascript
+{    
+    "type":"radio",
+    "name":"linuxfavourite",
+    "label":"Choose your favorite linux flavour",
+    "values":["CentOS","Ubuntu","Red Hat","Debian"],
+    "default":"CentOS",
+    "required":true
+}
+```
+### checkbox field
+```javascript
+{    
+    "type":"checkbox",
+    "name":"areyousure",
+    "label":"Confirmation",
+    "default":false,
+    "placeholder":"are you sure?"
+}
+```
+### query field
+```javascript
+{    
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select name from cmdb.city",
+    "name":"city_name",
+    "label":"Select a city",
+    "default":"Amsterdam",
+    "required":true
+}
+```
+### expression field
+```javascript
+{
+    "type":"number",
+    "name":"numberfield",
+    "label":"Number",
+    "default":"1",
+    "required":true,
+    "minValue":0,
+    "maxValue":10
+},
+{
+    "type":"expression",
+    "hide":false,
+    "name":"multiply",
+    "label":"Multiply Example",
+    "default":false,
+    "expression":"$(numberfield)*100"   // any javascript expression, us $(fieldname) to reference a another field
+},
+{
+    "type":"expression",
+    "hide":false,
+    "name":"pi",
+    "default":"",
+    "label":"The number PI",
+    "expression":"Math.PI"     // reference anything javascript has to offer
+}
+```
