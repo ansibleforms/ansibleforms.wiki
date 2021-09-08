@@ -122,6 +122,7 @@ A form object describes a form.
         "roles":        ["vmware"],                       // reference to roles defined earlier
         "description":  "Create a new virtual machine",
         "tileClass":    "has-background-success-light",   // a bulma background color style (https://bulma.io)
+        "icon":         "fa-computer",                    // a font awesome icon
         "categories":   ["demo","provisioning"],          // reference to categories defined earlier
         "type":         "ansible",                        // type is awx or ansible
         "playbook":     "playbook_vm.yml",                // playbook to launch (only if type = ansible)
@@ -138,6 +139,7 @@ A form object describes a form.
         "roles":       ["vmware"],                       // reference to roles defined earlier
         "description": "Delete a new virtual machine",
         "tileClass":   "has-background-danger",          // a bulma background color style (https://bulma.io)
+        "image":       "https://picsum.photos/200",      // an image url (can be base64)
         "categories":  ["demo","decommissioning"],       // reference to categories defined earlier
         "type":        "awx",                            // type is awx or ansible
         "template":    "template_vm",                    // template to launch (only if type = awx)
