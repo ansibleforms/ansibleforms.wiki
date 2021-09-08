@@ -139,7 +139,7 @@ A form object describes a form.
         "roles":       ["vmware"],                       // reference to roles defined earlier
         "description": "Delete a new virtual machine",
         "tileClass":   "has-background-danger",          // a bulma background color style (https://bulma.io)
-        "image":       "https://picsum.photos/200",      // an image url (can be base64)
+        "image":       "https://picsum.photos/64",       // an image url to a square image (can be base64 format)
         "categories":  ["demo","decommissioning"],       // reference to categories defined earlier
         "type":        "awx",                            // type is awx or ansible
         "template":    "template_vm",                    // template to launch (only if type = awx)
