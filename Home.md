@@ -157,7 +157,8 @@ Currently the following fields are supported :
 * **Checkbox**   : a checkbox field (true/false)
 * **Radio**      : a list of radiobutton options
 * **Enum**       : a dropdown box of predefined values
-* **Query**      : a dropdown box based on a SQL query
+* **Query**      : a dropdown box based on SQL query (single values)
+* **Multiquery** : a dropdown box based on SQL query (multiple column/selections)
 * **Expression** : a javascript expression
 
 The properties are self explanatory.
@@ -400,7 +401,9 @@ The example below will show datacenters that below the selected city
     "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
     "name":"datacenter_name",
     "label":"Select a datacenter",
-    "default":"",
+    "default":"__auto__",       // default can be "__auto__" (first item) or "__none__" (no default)
+    "multiple":true,
+    "outputObject":true,
     "required":true,
     "model":"cmdb.datacenter",
     "group":"CMDB"
