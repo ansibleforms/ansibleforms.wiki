@@ -157,8 +157,7 @@ Currently the following fields are supported :
 * **Checkbox**   : a checkbox field (true/false)
 * **Radio**      : a list of radiobutton options
 * **Enum**       : a dropdown box of predefined values
-* **Query**      : a dropdown box based on SQL query (single values)
-* **Multiquery** : a dropdown box based on SQL query (multiple column/selections)
+* **Query**      : a dropdown box based on SQL query
 * **Expression** : a javascript expression
 
 The properties are self explanatory.
@@ -272,7 +271,9 @@ The properties are self explanatory.
     "name":"city_name",
     "label":"Select a city",
     "default":"Amsterdam",
-    "required":true
+    "required":true,
+    "multiple":true,     // allow multiple values
+    "outputObject":true  // output full db-records instead of single values (single is first column)
 }
 ```
 ### expression field
