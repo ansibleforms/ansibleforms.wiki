@@ -469,4 +469,54 @@ The example below will show datacenters that below the selected city
     "group":"CMDB"
 }
 ```
-
+### valueColumn property
+Using the $(_fieldname_) placeholders you can create cascaded dropdown fields
+However, when the fieldname is referring to a query object, we can have multiple values and/or multple columns.
+Using the valueColumn property, you can choose which column holds the value of the placeholder.  If multiple values are selected, the first value is returned.
+```javascript
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select id,name,description from cmdb.city",
+    "name":"city_name",
+    "label":"Select a city",
+    "default":"Amsterdam",
+    "required":true,
+    "model":"cmdb.city",
+    "group":"CMDB",
+    "valueColumn":"name"     // we choose the name column as value for placeholders
+]
+},
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
+    "name":"datacenter_name",
+    "label":"Select a datacenter",
+    "default":"__auto__",       // default can be "__auto__" (first item) or "__none__" (no default)
+    "multiple":true,
+    "outputObject":true,
+    "required":true,
+    "model":"cmdb.datacenter",
+    "group":"CMDB"
+}
+```
+### columns property
+When using a query field, you can return multiple columns.  Sometimes you only want to show a few columns.
+By using the columns property you can decide which are visualized.  Combining with the valueColumn property, you can show one column but use another as value.
+```javascript
+{
+    "type":"query",
+    "dbConfig":"CONN1",
+    "query":"select id,name,description from cmdb.city",
+    "name":"city_name",
+    "label":"Select a city",
+    "default":"Amsterdam",
+    "required":true,
+    "model":"cmdb.city",
+    "group":"CMDB",
+    "valueColumn":"id",     // we choose the id column as value for placeholders,
+    "columns":["name","description"]  // but we choose not to show id
+]
+}
+```
