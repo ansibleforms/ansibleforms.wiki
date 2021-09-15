@@ -286,7 +286,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
     "required":true,
     "multiple":true,     // allow multiple values
     "outputObject":true  // output full db-records instead of single values (single is first column)
-}
+},
 {    
     "type":"query",
     "expression":"['item1','item2','item3','$(otherfield)']",    // the expression 
@@ -420,7 +420,6 @@ You can decide the structure of the json-result by specifying the "model" proper
     "required":true,
     "model":"cmdb.city",                  // this field will be exported as object cmdb.city / "cmdb":{"city":"value"}
     "group":"CMDB"
-]
 },
 {
     "type":"text",
@@ -453,7 +452,6 @@ The example below will show datacenters that below the selected city
     "required":true,
     "model":"cmdb.city",
     "group":"CMDB"
-]
 },
 {
     "type":"query",
@@ -485,7 +483,6 @@ Using the valueColumn property, you can choose which column holds the value of t
     "model":"cmdb.city",
     "group":"CMDB",
     "valueColumn":"name"     // we choose the name column as value for placeholders
-]
 },
 {
     "type":"query",
@@ -517,7 +514,6 @@ By using the columns property you can decide which are visualized.  Combining wi
     "group":"CMDB",
     "valueColumn":"id",     // we choose the id column as value for placeholders,
     "columns":["name","description"]  // but we choose not to show id
-]
 }
 ```
 ### Default values
