@@ -461,7 +461,7 @@ The example below will show datacenters that below the selected city
     "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
     "name":"datacenter_name",
     "label":"Select a datacenter",
-    "default":"__auto__",       // default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
+    "default":"\_\_auto\_\_",       // default can be "\_\_auto\_\_" (first item) or "\_\_all\_\_" (all items) or "\_\_none\_\_" (no default)
     "multiple":true,
     "outputObject":true,
     "required":true,
@@ -493,7 +493,7 @@ Using the valueColumn property, you can choose which column holds the value of t
     "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
     "name":"datacenter_name",
     "label":"Select a datacenter",
-    "default":"__auto__",       // default can be "__auto__" (first item) or "__none__" (no default)
+    "default":"\_\_auto\_\_",       // default can be "\_\_auto\_\_" (first item) or "\_\_none\_\_" (no default)
     "multiple":true,
     "outputObject":true,
     "required":true,
@@ -522,8 +522,8 @@ By using the columns property you can decide which are visualized.  Combining wi
 ```
 ### Default values
 Using query fields you can set default to
-* **__auto__** : first item is selected
-* **__all__** : all items are selected
-* **__none__** : no item is selected
+* **\_\_auto\_\_** : first item is selected
+* **\_\_all\_\_** : all items are selected
+* **\_\_none\_\_** : no item is selected
 * **string** : a string value (selects based on the value of valueColumn or the first column (if valueColumn is not defined)
 * **array** : an array of strings (same a string, but can select multiple items)
