@@ -157,7 +157,7 @@ Currently the following fields are supported :
 * **Checkbox**   : a checkbox field (true/false)
 * **Radio**      : a list of radiobutton options
 * **Enum**       : a dropdown box of predefined values
-* **Query**      : a dropdown box based on SQL query
+* **Query**      : a dropdown box based on SQL query or Javascript expression
 * **Expression** : a javascript expression
 
 The properties are self explanatory.
@@ -216,6 +216,7 @@ The properties are self explanatory.
 }
 ```
 ### enum field
+The enum field is a simple predefined dropdown.  You can easily replace it with the expression-based query-field.
 ```javascript
 {
     "type":"enum",
@@ -263,6 +264,17 @@ The properties are self explanatory.
 }
 ```
 ### query field
+The query field will create a powerfull dropdown box with multi-column capabilities.
+The query field can be used in 2 ways.  
+* **database query** : you can use the 'query' and 'dbConfig' property to query a mysql server.
+* **expression** : you can use the 'expression' property to create data.  in this case the output of the expression can be :
+	* single item : a single item like a string, integer, ...
+	* array of items : an array of strings, integers, ...
+	* object : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
+	* array of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
+The expression itself is pure javascript.  You can do inline javascript or you can use a function.
+You can extend the functions with your own in the 'default.js' file.  You can have synchronous and asynchronous functions.
+This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
 ```javascript
 {    
     "type":"query",
@@ -275,8 +287,24 @@ The properties are self explanatory.
     "multiple":true,     // allow multiple values
     "outputObject":true  // output full db-records instead of single values (single is first column)
 }
+{    
+    "type":"query",
+    "expression":"['item1','item2','item3','$(otherfield)']",    // the expression 
+    "name":"expression1",
+    "label":"Select an item",
+    "default":["item1","item2"],    // if multiple is true, you can assign an array for defaults.  defaults are always against the first column.
+    "required":true,
+    "multiple":true,     // allow multiple values
+    "outputObject":true, // output full db-records instead of single values (single is first column)
+    "columns":["name","title"]      // you can choose which columns are shown, but know that all values are outputted if outputObject is true.
+}
 ```
 ### expression field
+The expression field is always a read-only field.  The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
+However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times.
+The expression itself is pure javascript.  You can do inline javascript or you can use a function.
+You can extend the functions with your own in the 'default.js' file.  You can have synchronous and asynchronous functions.
+This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
 ```javascript
 {
     "type":"number",
@@ -298,10 +326,41 @@ The properties are self explanatory.
 {
     "type":"expression",
     "hide":false,
+    "name":"multiply",
+    "label":"Multiply Example",
+    "default":false,
+    "expression":"fn.ForeignFunction()"   // any expression can be used, this can also be a function that retrieve rest-api information.
+},
+{
+    "type":"expression",
+    "hide":false,
     "name":"pi",
     "default":"",
     "label":"The number PI",
     "expression":"Math.PI"     // reference anything javascript has to offer
+}
+```
+### Ignore placeholder errors
+When using expressions (query or expression field), and you are using the javascript expression property, by default the field is set to "loading" if one or more placeholders cannot resolve.  
+You can override this behaviour and have bad placeholders be replace by 'undefined', by setting the **ignoreIncomplete** property to true.
+```javascript
+{
+    "type":"number",
+    "name":"numberfield",
+    "label":"Number",
+    "default":"1",
+    "required":false,
+    "minValue":0,
+    "maxValue":10
+},
+{
+    "type":"expression",
+    "hide":false,
+    "name":"multiply",
+    "label":"Multiply Example",
+    "default":false,
+    "expression":"($(numberfield)||0)*100",  // check the "||0", this default to 0 if numberfield is undefined
+	"ignoreIncomplete":true
 }
 ```
 ### Dependencies
