@@ -468,7 +468,7 @@ The example below will show datacenters that below the selected city
 }
 ```
 ### valueColumn, previewColumn, placeholder and columns property
-Using these 3 properties you can control (assuming your query has multiple columns) which column :
+Using these 4 properties you can control (assuming your query has multiple columns) which column :
 * is visible
 * holds the value
 * is for preview
