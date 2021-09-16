@@ -340,6 +340,8 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
     "expression":"Math.PI"     // reference anything javascript has to offer
 }
 ```
+### Placeholders
+Query and Expression fields can reference other fields in the form using the $(field) placeholder-format.  If the reference field is multicolumn, you can reference a column on using the format $(field.column).
 ### Ignore placeholder errors
 When using expressions (query or expression field), and you are using the javascript expression property, by default the field is set to "loading" if one or more placeholders cannot resolve.  
 You can override this behaviour and have bad placeholders be replace by 'undefined', by setting the **ignoreIncomplete** property to true.
