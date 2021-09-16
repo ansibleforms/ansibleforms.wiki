@@ -440,7 +440,7 @@ Together these two fields will become
 ```
 ### cascaded dropdowns
 Using the $(_fieldname_) placeholders you can create cascaded dropdown fields
-The example below will show datacenters that below the selected city
+The example below will show datacenters that below the selected city.  You can play with the property placeholderColumn on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the $(record.column) notation.
 ```javascript
 {
     "type":"query",
@@ -473,6 +473,8 @@ Using these 4 properties you can control (assuming your query has multiple colum
 * holds the value
 * is for preview
 * is for placeholder values
+
+**The placeholderColumn can be replaced by reference the column in the placeholder using a "dot"-notation like $(city.id)**
 ```javascript
 {
     "type":"query",
@@ -493,6 +495,7 @@ Using these 4 properties you can control (assuming your query has multiple colum
     "type":"query",
     "dbConfig":"CONN1",
     "query":"select name from cmdb.datacenter where datacenter.city_id=$(city)",   // this cascaded dropdown will react using "id" as placeholder
+//or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  // or reference the column in the placeholder
     "name":"datacenter_name",
     "label":"Select a datacenter",
     "default":"\_\_auto\_\_",       // default can be "\_\_auto\_\_" (first item) or "\_\_none\_\_" (no default)
