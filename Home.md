@@ -264,7 +264,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 }
 ```
 ### query field
-The query field will create a powerfull dropdown box with multi-column capabilities.
+The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.  
 * **database query** : you can use the 'query' and 'dbConfig' property to query a mysql server.
 * **expression** : you can use the 'expression' property to create data.  in this case the output of the expression can be :
@@ -275,6 +275,16 @@ The query field can be used in 2 ways.
 The expression itself is pure javascript.  You can do inline javascript or you can use a function.
 You can extend the functions with your own in the 'default.js' file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
+
+*Extra Options:*
+* multiple : allow multiple/output array format
+* default : see more info in the section "Default values"
+* outputObject : exports the full record objects
+* valueColumn : see more info the section about columns
+* placeholderColumn : see more info the section about columns
+* previewColumn : see more info the section about columns
+* columns: see more info the section about columns
+
 ```javascript
 {    
     "type":"query",
