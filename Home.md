@@ -532,7 +532,7 @@ The expression part in query and expression fields is quite powerful as it can r
 Under */server/src/functions* there is a *default.js* file that you can extend with your own functions.
 It already contains a couple of interesting and powerfull functions you can use and learn from.
 
-**Inline expressions**
+#### Inline expressions
 Obviously you can use inline expressions like :
 ```javascript
 "'$(field1)_$(field2)'"
@@ -545,7 +545,7 @@ Obviously you can use inline expressions like :
 // output = 5000
 // notice ??0 => this will default to 0 if $(field1) is undefined
 ```
-**Advanced functions**
+#### Advanced functions
 the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
 And know that you can always use placeholders in the expressions
 ```javascript
@@ -586,4 +586,4 @@ And know that you can always use placeholders in the expressions
  - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ***************/
 ```
-**Important : ** Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
+**Important** : Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
