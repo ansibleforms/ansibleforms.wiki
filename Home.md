@@ -552,6 +552,7 @@ Obviously you can use inline expressions like :
 #### Advanced functions
 the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
 And know that you can always use placeholders in the expressions
+
 ```perl
 "fn.fnReadJsonFile('/tmp/file.json','.[].name')"
 
@@ -560,6 +561,7 @@ And know that you can always use placeholders in the expressions
 # - jq-expression : an optional jq-expression [About jq](https://stedolan.github.io/jq/), try it out with [jqplay](https://jsplay.org)
 
 ```
+
 ```perl
 "fn.fnRestBasic('get','https://resturl/api/','','MYREST','.records[].name','(a, b) => a.name< b.name && 1 || -1','x => {var tmp={};tmp.name=\"I love \" + x.name;return tmp}')
 # output : a full json object coming from rest, json transformed with jq, result sorted and transformed by javascript.
@@ -574,6 +576,7 @@ And know that you can always use placeholders in the expressions
 # - map-js : a map javascript routing that will be run on the result as : result.map(myroutine)
 
 ```
+
 ```perl
 "fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',false)"
 # output : "server006"
