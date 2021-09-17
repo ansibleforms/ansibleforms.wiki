@@ -64,7 +64,7 @@ DB_CONN2_PASSWORD=MySqlServerPassword
 # Forms.json
 The forms.json file is validated against a json scheme and needs to be very precise.  This documentation breaks down the format piece by piece.
 The json format contains out of 3 major parts
-```yaml
+```perl
 {
     "categories": [...],  # a list of category objects
     "roles": [...],       # a list of role objects
@@ -75,7 +75,7 @@ The json format contains out of 3 major parts
 A category contains a **name** and **icon** property.  The idea is to visually group forms together.
 The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.com).
 **_The "Default" category is mandatory and is automatically used for forms missing the categories property_**.
-```yaml
+```perl
     /* example categories */
     {
         "name": "Default",      # the Default role is mandatory
@@ -92,7 +92,7 @@ The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.c
 ```
 ## Role object
 A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with local/ or ldap/.  The role "public" with an empty "groups" array is mandatory to allow public access.
-```yaml
+```perl
     /* example roles */
     {
         "name": "admin",
@@ -115,7 +115,7 @@ A role has a name and a list of groups.  The idea is to create Role Base ACcess 
 ## Form object
 A form object describes a form.
 ### Ansible form
-```yaml
+```perl
     /* a form example for ansible
     {
         "name":         "Create a vm",
@@ -132,7 +132,7 @@ A form object describes a form.
     }
 ```
 ### AWX form
-```yaml
+```perl
     /* a form example for awx
     {
         "name":        "Delete a vm",
@@ -163,7 +163,7 @@ Currently the following fields are supported :
 The properties are self explanatory.
 
 ### Text field
-```yaml
+```perl
 {
     "type":"text",
     "name":"username",
@@ -180,7 +180,7 @@ The properties are self explanatory.
 }
 ```
 ### Number field
-```yaml
+```perl
 {
     "type":"number",
     "name":"numberfield",
@@ -193,7 +193,7 @@ The properties are self explanatory.
 }  
 ```
 ### Password field
-```yaml
+```perl
 {
     "type":"password",
     "name":"password",
@@ -217,7 +217,7 @@ The properties are self explanatory.
 ```
 ### enum field
 The enum field is a simple predefined dropdown.  You can easily replace it with the expression-based query-field.
-```yaml
+```perl
 {
     "type":"enum",
     "name":"country",
@@ -228,7 +228,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 }
 ```
 ### multi enum field
-```yaml
+```perl
 {
     "type":"enum",
     "name":"languages",
@@ -243,7 +243,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 }
 ```
 ### radio field
-```yaml
+```perl
 {    
     "type":"radio",
     "name":"linuxfavourite",
@@ -254,7 +254,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 }
 ```
 ### checkbox field
-```yaml
+```perl
 {    
     "type":"checkbox",
     "name":"areyousure",
@@ -287,7 +287,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 * **columns** : see more info the section about columns
 * **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 
-```yaml
+```perl
 {    
     "type":"query",
     "dbConfig":"CONN1",
@@ -317,7 +317,7 @@ However, the expression field will only try to visualize the content as a string
 The expression itself is pure javascript.  You can do inline javascript or you can use a function.
 You can extend the functions with your own in the **default.js** file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
-```yaml
+```perl
 {
     "type":"number",
     "name":"numberfield",
@@ -357,7 +357,7 @@ Query and Expression fields can reference other fields in the form using the **$
 ### Ignore placeholder errors
 When using expressions (query or expression field), and you are using the javascript expression property, by default the field is set to "loading" if one or more placeholders cannot resolve.  
 You can override this behaviour and have bad placeholders be replace by 'undefined', by setting the **ignoreIncomplete** property to true.  Of course your javascript expression will need to handle the undefined values.
-```yaml
+```perl
 {
     "type":"number",
     "name":"numberfield",
@@ -379,7 +379,7 @@ You can override this behaviour and have bad placeholders be replace by 'undefin
 ```
 ### Dependencies
 You can make fields dependent on others (make the visible/invisible)
-```yaml
+```perl
 {
     "type":"checkbox",
     "name":"createstorage",
@@ -405,7 +405,7 @@ You can make fields dependent on others (make the visible/invisible)
 ```
 ### Grouping fields
 Using the group-property you can group fields together
-```yaml
+```perl
 {
     "type":"checkbox",
     "name":"createstorage",
@@ -425,7 +425,7 @@ Using the group-property you can group fields together
 ```
 ### Modelling fields
 You can decide the structure of the json-result by specifying the "model" property.
-```yaml
+```perl
 {
     "type":"text",
     "name":"city_name",
@@ -446,7 +446,7 @@ You can decide the structure of the json-result by specifying the "model" proper
 }
 ```
 Together these two fields will become
-```yaml
+```perl
 "cmdb":{
    "city":"_cityvalue_",
    "datacenter":"_datacentervalue_"
@@ -455,7 +455,7 @@ Together these two fields will become
 ### cascaded dropdowns
 Using the **$(fieldname)** placeholders you can create cascaded dropdown fields
 The example below will show datacenters that below the selected city.  You can play with the property placeholderColumn on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the **$(record.column)** notation.
-```yaml
+```perl
 {
     "type":"query",
     "dbConfig":"CONN1",
@@ -493,7 +493,7 @@ is used for replacing $(field) placeholders
 #### columns property
 an array of columns to show in the dropdown
 #### examples
-```yaml
+```perl
 {
     "type":"query",
     "dbConfig":"CONN1",
@@ -538,7 +538,7 @@ It already contains a couple of interesting and powerfull functions you can use 
 
 #### Inline expressions
 Obviously you can use inline expressions like :
-```yaml
+```perl
 "'$(field1)_$(field2)'"
 # field1 = "ansible"
 # field2 = "forms"
@@ -552,7 +552,7 @@ Obviously you can use inline expressions like :
 #### Advanced functions
 the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
 And know that you can always use placeholders in the expressions
-```yaml
+```perl
 "fn.fnReadJsonFile('/tmp/file.json','.[].name')"
 /************
  fn.fnReadJsonFile(path,jq-expression)
@@ -560,7 +560,7 @@ And know that you can always use placeholders in the expressions
  - jq-expression : an optional jq-expression [About jq](https://stedolan.github.io/jq/), try it out with [jqplay](https://jsplay.org)
 *************/
 ```
-```yaml
+```perl
 "fn.fnRestBasic('get','https://resturl/api/','','MYREST','.records[].name','(a, b) => a.name< b.name && 1 || -1','x => {var tmp={};tmp.name=\"I love \" + x.name;return tmp}')
 # output : a full json object coming from rest, json transformed with jq, result sorted and transformed by javascript.
 /************
@@ -574,7 +574,7 @@ And know that you can always use placeholders in the expressions
  - map-js : a map javascript routing that will be run on the result as : result.map(myroutine)
 *************/
 ```
-```yaml
+```perl
 "fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',false)"
 # output : "server006"
 "fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',true)"
