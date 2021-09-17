@@ -280,10 +280,12 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 * multiple : allow multiple/output array format
 * default : see more info in the section "Default values"
 * outputObject : exports the full record objects
+* noOutput : prevent exporting
 * valueColumn : see more info the section about columns
 * placeholderColumn : see more info the section about columns
 * previewColumn : see more info the section about columns
-* columns: see more info the section about columns
+* columns : see more info the section about columns
+* ignoreIncomplete : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 
 ```javascript
 {    
@@ -525,3 +527,61 @@ Using query fields you can set default to
 * **\_\_none\_\_** : no item is selected
 * **string** : a string value (selects based on the value of valueColumn or the first column (if valueColumn is not defined)
 * **array** : an array of strings (same a string, but can select multiple items)
+### Expressions
+The expression part in query and expression fields is quite powerful as it can run any piece of javascript.
+Under /server/src/functions there is a default.js file that you can extend with you own functions.
+It already contains a couple of interesting and powerfull functions you can use.
+*Inline expressions*
+Obviously you can use inline expressions like :
+```javascript
+"'$(field1)_$(field2)'"
+// field1 = "ansible"
+// field2 = "forms"
+// output = "ansible_forms"
+
+"$(field1)??0 * 1000"
+// field1 = 5
+// output = 5000
+// notice ??0 => this will default to 0 if $(field1) is undefined
+```
+Use the default.js functions
+the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
+And know that you can always use placeholders in the expressions
+```javascript
+"fn.fnReadJsonFile('/tmp/file.json','.[].name')"
+/************
+ fn.fnReadJsonFile(path,jq-expression)
+ - path : path to json file
+ - jq-expression : an optional jq-expression [About jq](https://stedolan.github.io/jq/), try it out with [jqplay](https://jsplay.org)
+*************/
+```
+```javascript
+"fn.fnRestBasic('get','https://resturl/api/','','MYREST','.records[].name','(a, b) => a.name< b.name && 1 || -1','x => {var tmp={};tmp.name=\"I love \" + x.name;return tmp}')
+// output : a full json object coming from rest, json transformed with jq, result sorted and transformed by javascript.
+/************
+ fn.fnRestBasic(method,url,body,credentialname,jq-expression,sort-js,map-js)
+ - method : get,post,put,delete
+ - url : url to restapi (can for example contain a placeholder like 'https://$(serverfield.fqdn)/api/'
+ - body : in case of post and put
+ - credential-name : it will lookup the credentials as environment variable, MYREST => will take CUSTOM_MYREST_USERNAME & CUSTOM_MYREST_PASSWORD
+ - jq-expression : an optional jq-expression [About jq](https://stedolan.github.io/jq/), try it out with [jqplay](https://jsplay.org)
+ - sort-js : a sort javascript routine that will be run on the result as : result.sort(myroutine)
+ - map-js : a map javascript routing that will be run on the result as : result.map(myroutine)
+*************/
+```
+"fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',false)"
+// output : "server006"
+"fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',true)"
+// output : "server003"
+"fn.fnGetNumberedName($(fieldlist),'server###','server001',true)"
+// use another expression field as input for the array
+/**************
+ fn.fnGetNumberedName(array,pattern,default,fillgaps)
+ This function searches for a numbered pattern in a list of string, increases the highest number and returns a name like the pattern
+ - array : an array object, you can use a placeholder to an expression where you know it's an array
+ - pattern : a string that hold the # as a digit
+ - default : if no value is found, return this default
+ - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
+***************/
+```
+*Important : * Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
