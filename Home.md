@@ -268,24 +268,24 @@ The query field will create a powerfull dropdown box with multi-column and multi
 The query field can be used in 2 ways.  
 * **database query** : you can use the 'query' and 'dbConfig' property to query a mysql server.
 * **expression** : you can use the 'expression' property to create data.  in this case the output of the expression can be :
-	* single item : a single item like a string, integer, ...
-	* array of items : an array of strings, integers, ...
-	* object : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
-	* array of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
-The expression itself is pure javascript.  You can do inline javascript or you can use a function.
-You can extend the functions with your own in the 'default.js' file.  You can have synchronous and asynchronous functions.
+	* **single item** : a single item like a string, integer, ...
+	* **array of items** : an array of strings, integers, ...
+	* **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
+	* **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
+The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.  See more on expression in the expressions-section.
+You can extend the functions with your own in the **default.js** file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
 
 *Extra Options:*
-* multiple : allow multiple/output array format
-* default : see more info in the section "Default values"
-* outputObject : exports the full record objects
-* noOutput : prevent exporting
-* valueColumn : see more info the section about columns
-* placeholderColumn : see more info the section about columns
-* previewColumn : see more info the section about columns
-* columns : see more info the section about columns
-* ignoreIncomplete : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
+* **multiple** : allow multiple/output array format
+* **default** : see more info in the section "Default values"
+* **outputObject** : exports the full record objects
+* **noOutput** : prevent exporting
+* **valueColumn** : see more info the section about columns
+* **placeholderColumn** : see more info the section about columns
+* **previewColumn** : see more info the section about columns
+* **columns** : see more info the section about columns
+* **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 
 ```javascript
 {    
@@ -312,11 +312,11 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 }
 ```
 ### expression field
-The expression field is always a read-only field.  The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
-However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times.
+The expression field is always a **read-only** field.  The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
+However, the expression field will only try to visualize the content as a string.  Of course you can choose to **hide** the expression field at all times, using the hide-property.
 The expression itself is pure javascript.  You can do inline javascript or you can use a function.
-You can extend the functions with your own in the 'default.js' file.  You can have synchronous and asynchronous functions.
-This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
+You can extend the functions with your own in the **default.js** file.  You can have synchronous and asynchronous functions.
+This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
 ```javascript
 {
     "type":"number",
@@ -333,7 +333,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
     "name":"multiply",
     "label":"Multiply Example",
     "default":false,
-    "expression":"$(numberfield)*100"   // any javascript expression, us $(fieldname) to reference a another field
+    "expression":"$(numberfield)??0 * 100"   // any javascript expression, us $(fieldname) to reference a another field
 },
 {
     "type":"expression",
@@ -353,10 +353,10 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 }
 ```
 ### Placeholders
-Query and Expression fields can reference other fields in the form using the $(field) placeholder-format.  If the reference field is multicolumn, you can reference a column on using the format $(field.column).
+Query and Expression fields can reference other fields in the form using the **$(field)** placeholder-format.  If the reference field is multicolumn, you can reference a column on using the format **$(field.column)**.
 ### Ignore placeholder errors
 When using expressions (query or expression field), and you are using the javascript expression property, by default the field is set to "loading" if one or more placeholders cannot resolve.  
-You can override this behaviour and have bad placeholders be replace by 'undefined', by setting the **ignoreIncomplete** property to true.
+You can override this behaviour and have bad placeholders be replace by 'undefined', by setting the **ignoreIncomplete** property to true.  Of course your javascript expression will need to handle the undefined values.
 ```javascript
 {
     "type":"number",
@@ -373,12 +373,12 @@ You can override this behaviour and have bad placeholders be replace by 'undefin
     "name":"multiply",
     "label":"Multiply Example",
     "default":false,
-    "expression":"($(numberfield)||0)*100",  // check the "||0", this default to 0 if numberfield is undefined
+    "expression":"($(numberfield)??0)*100",  // check the "??0", this defaults to 0 if numberfield is undefined
     "ignoreIncomplete":true
 }
 ```
 ### Dependencies
-You can make field dependent on others (make the visible/invisible)
+You can make fields dependent on others (make the visible/invisible)
 ```javascript
 {
     "type":"checkbox",
@@ -403,7 +403,7 @@ You can make field dependent on others (make the visible/invisible)
     ]
 }
 ```
-### Grouping field
+### Grouping fields
 Using the group-property you can group fields together
 ```javascript
 {
@@ -453,8 +453,8 @@ Together these two fields will become
 }
 ```
 ### cascaded dropdowns
-Using the $(_fieldname_) placeholders you can create cascaded dropdown fields
-The example below will show datacenters that below the selected city.  You can play with the property placeholderColumn on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the $(record.column) notation.
+Using the **$(fieldname)** placeholders you can create cascaded dropdown fields
+The example below will show datacenters that below the selected city.  You can play with the property placeholderColumn on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the **$(record.column)** notation.
 ```javascript
 {
     "type":"query",
@@ -532,7 +532,7 @@ The expression part in query and expression fields is quite powerful as it can r
 Under */server/src/functions* there is a *default.js* file that you can extend with your own functions.
 It already contains a couple of interesting and powerfull functions you can use and learn from.
 
-*Inline expressions*
+**Inline expressions**
 Obviously you can use inline expressions like :
 ```javascript
 "'$(field1)_$(field2)'"
@@ -545,7 +545,7 @@ Obviously you can use inline expressions like :
 // output = 5000
 // notice ??0 => this will default to 0 if $(field1) is undefined
 ```
-*Advanced functions*
+**Advanced functions**
 the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
 And know that you can always use placeholders in the expressions
 ```javascript
@@ -586,4 +586,4 @@ And know that you can always use placeholders in the expressions
  - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ***************/
 ```
-*Important : * Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
+**Important : ** Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
