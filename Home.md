@@ -481,14 +481,18 @@ The example below will show datacenters that below the selected city.  You can p
     "group":"CMDB"
 }
 ```
-### valueColumn, previewColumn, placeholder and columns property
-Using these 4 properties you can control (assuming your query has multiple columns) which column :
-* is visible
-* holds the value
-* is for preview
-* is for placeholder values
-
+### Multi-column queries
+Using properties you can control (assuming your query has multiple columns) which column :
+#### valueColumn property
+holds the value
+#### previewColumn property
+is used as preview on the dropdown box
+#### placeholderColumn property
+is used for replacing $(field) placeholders
 **The placeholderColumn can be replaced by reference the column in the placeholder using a "dot"-notation like $(city.id)**
+#### columns property
+an array of columns to show in the dropdown
+#### examples
 ```javascript
 {
     "type":"query",
