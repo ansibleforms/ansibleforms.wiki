@@ -569,6 +569,7 @@ And know that you can always use placeholders in the expressions
  - map-js : a map javascript routing that will be run on the result as : result.map(myroutine)
 *************/
 ```
+```javascript
 "fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',false)"
 // output : "server006"
 "fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',true)"
