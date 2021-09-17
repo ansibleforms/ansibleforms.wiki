@@ -529,8 +529,9 @@ Using query fields you can set default to
 * **array** : an array of strings (same a string, but can select multiple items)
 ### Expressions
 The expression part in query and expression fields is quite powerful as it can run any piece of javascript.
-Under /server/src/functions there is a default.js file that you can extend with you own functions.
-It already contains a couple of interesting and powerfull functions you can use.
+Under */server/src/functions* there is a *default.js* file that you can extend with your own functions.
+It already contains a couple of interesting and powerfull functions you can use and learn from.
+
 *Inline expressions*
 Obviously you can use inline expressions like :
 ```javascript
@@ -544,7 +545,7 @@ Obviously you can use inline expressions like :
 // output = 5000
 // notice ??0 => this will default to 0 if $(field1) is undefined
 ```
-Use the default.js functions
+*Advanced functions*
 the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
 And know that you can always use placeholders in the expressions
 ```javascript
