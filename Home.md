@@ -79,15 +79,15 @@ The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.c
     /* example categories */
     {
         "name": "Default",      # the Default role is mandatory
-        "icon": "fa-bars"
+        "icon": "bars"
     },
     {
         "name": "Provisioning",
-        "icon": "fa-pencil"
+        "icon": "pencil"
     },
     {
         "name": "Decommissioning",
-        "icon": "fa-trash-alt"
+        "icon": "trash-alt"
     }
 ```
 ## Role object
@@ -122,7 +122,7 @@ A form object describes a form.
         "roles":        ["vmware"],                       # reference to roles defined earlier
         "description":  "Create a new virtual machine",
         "tileClass":    "has-background-success-light",   # a bulma background color style (https://bulma.io)
-        "icon":         "fa-computer",                    # a font awesome icon
+        "icon":         "computer",                       # a font awesome icon
         "categories":   ["demo","provisioning"],          # reference to categories defined earlier
         "type":         "ansible",                        # type is awx or ansible
         "playbook":     "playbook_vm.yml",                # playbook to launch (only if type = ansible)
@@ -175,7 +175,7 @@ The properties are self explanatory.
     "maxLength":10,
     "regex":"^[a-zA-Z]*$",
     "regexDescription":"Must be alpha numeric",
-    "icon":"fa-user",
+    "icon":"user",
     "help":"A help message"
 }
 ```
@@ -204,7 +204,7 @@ The properties are self explanatory.
     "maxLength":20,
     "regex":"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\\$%\\^&\\*])",
     "regexDescription":"Must contain at least 1 numeric, 1 special, 1 upper and 1 lower character",
-    "icon":"fa-lock"
+    "icon":"lock"
 },
 {
     "type":"password",
@@ -212,7 +212,7 @@ The properties are self explanatory.
     "label":"Verify Password",
     "default":"",
     "sameAs":"password",         # sameas-validation : value must be the same as the field 'password'
-    "icon":"fa-lock"
+    "icon":"lock"
 }
 ```
 ### enum field
@@ -238,7 +238,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
     "multiple":true,
     "size":4,
     "required":true,
-    "icon":"fa-flag",
+    "icon":"flag",
     "help":"You can select multiple languages if you want !"
 }
 ```
