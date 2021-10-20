@@ -76,8 +76,8 @@ The json format contains out of 3 major parts
 }
 ```
 ## Category object
-A category contains a **name** and **icon** property.  The idea is to visually group forms together.
-The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.com).
+A category contains a `name` and `icon` property.  The idea is to visually group forms together.
+The icon is based on FontAwesome [https://fontawesome.com](https://fontawesome.com).
 **_The "Default" category is mandatory and is automatically used for forms missing the categories property_**.
 ```perl
     /* example categories */
@@ -95,7 +95,7 @@ The icon is based on fontawesome [https://fontawesome.com](https://fontawesome.c
     }
 ```
 ## Role object
-A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with local/ or ldap/.  The role "public" with an empty "groups" array is mandatory to allow public access.
+A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with `local/` or `ldap/`.  The role "public" with an empty "groups" array is mandatory to allow public access.
 ```perl
     /* example roles */
     {
@@ -194,7 +194,7 @@ The properties are self explanatory.
     "minValue":0,
     "maxValue":10,
     "help":"A help message"
-}  
+}
 ```
 ### Password field
 ```perl
@@ -248,7 +248,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 ```
 ### radio field
 ```perl
-{    
+{
     "type":"radio",
     "name":"linuxfavourite",
     "label":"Choose your favorite linux flavour",
@@ -259,7 +259,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 ```
 ### checkbox field
 ```perl
-{    
+{
     "type":"checkbox",
     "name":"areyousure",
     "label":"Confirmation",
@@ -269,15 +269,15 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 ```
 ### query field
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
-The query field can be used in 2 ways.  
-* **database query** : you can use the 'query' and 'dbConfig' property to query a mysql server.
-* **expression** : you can use the 'expression' property to create data.  in this case the output of the expression can be :
+The query field can be used in 2 ways.
+* **database query** : you can use the `query` and `dbConfig` property to query a mysql server.
+* **expression** : you can use the `expression` property to create data.  in this case the output of the expression can be :
 	* **single item** : a single item like a string, integer, ...
 	* **array of items** : an array of strings, integers, ...
 	* **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
 	* **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
 The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.  See more on expression in the expressions-section.
-You can extend the functions with your own in the **default.js** file.  You can have synchronous and asynchronous functions.
+You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
 
 *Extra Options:*
@@ -292,7 +292,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 * **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 
 ```perl
-{    
+{
     "type":"query",
     "dbConfig":"CONN1",
     "query":"select name from cmdb.city",
@@ -303,23 +303,23 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
     "multiple":true,     # allow multiple values
     "outputObject":true  # output full db-records instead of single values (single is first column)
 },
-{    
+{
     "type":"query",
-    "expression":"['item1','item2','item3','$(otherfield)']",    # the expression 
+    "expression":"['item1','item2','item3','$(otherfield)']",    # the expression
     "name":"expression1",
     "label":"Select an item",
     "default":["item1","item2"],    # if multiple is true, you can assign an array for defaults.  defaults are always against the first column.
     "required":true,
     "multiple":true,     # allow multiple values
     "outputObject":true, # output full db-records instead of single values (single is first column)
-    "columns":["name","title"]      # you can choose which columns are shown, but know that all values are outputted if outputObject is true.
+    "columns":["name","title"]      # you can choose which columns are shown, but know that all values are outputted if `outputObject` is true.
 }
 ```
 ### expression field
 The expression field is always a **read-only** field.  The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
-However, the expression field will only try to visualize the content as a string.  Of course you can choose to **hide** the expression field at all times, using the hide-property.
+However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
 The expression itself is pure javascript.  You can do inline javascript or you can use a function.
-You can extend the functions with your own in the **default.js** file.  You can have synchronous and asynchronous functions.
+You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
 ```perl
 {
@@ -337,7 +337,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
     "name":"multiply",
     "label":"Multiply Example",
     "default":false,
-    "expression":"$(numberfield)??0 * 100"   # any javascript expression, us $(fieldname) to reference a another field
+    "expression":"$(numberfield)??0 * 100"   # any javascript expression, use `$(fieldname)` to reference a another field
 },
 {
     "type":"expression",
@@ -357,10 +357,10 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 }
 ```
 ### Placeholders
-Query and Expression fields can reference other fields in the form using the **$(field)** placeholder-format.  If the reference field is multicolumn, you can reference a column on using the format **$(field.column)**.
+Query and Expression fields can reference other fields in the form using the `$(field)` placeholder-format.  If the reference field is multicolumn, you can reference a column on using the format `$(field.column)`.
 ### Ignore placeholder errors
-When using expressions (query or expression field), and you are using the javascript expression property, by default the field is set to "loading" if one or more placeholders cannot resolve.  
-You can override this behaviour and have bad placeholders be replace by 'undefined', by setting the **ignoreIncomplete** property to true.  Of course your javascript expression will need to handle the undefined values.
+When using expressions (`query` or `expression` field), and you are using the javascript expression property, by default the field is set to "loading" if one or more placeholders cannot resolve.
+You can override this behaviour and have bad placeholders replaced by 'undefined', by setting the `ignoreIncomplete` property to true.  Of course your javascript expression will need to handle the undefined values and (as always) catch and log errors.
 ```perl
 {
     "type":"number",
@@ -377,7 +377,7 @@ You can override this behaviour and have bad placeholders be replace by 'undefin
     "name":"multiply",
     "label":"Multiply Example",
     "default":false,
-    "expression":"($(numberfield)??0)*100",  # check the "??0", this defaults to 0 if numberfield is undefined
+    "expression":"($(numberfield)??0)*100",  # node the "??0", this defaults to 0 if numberfield is undefined
     "ignoreIncomplete":true
 }
 ```
@@ -436,7 +436,7 @@ You can decide the structure of the json-result by specifying the "model" proper
     "label":"City",
     "default":"Amsterdam",
     "required":true,
-    "model":"cmdb.city",                  # this field will be exported as object cmdb.city / "cmdb":{"city":"value"}
+    "model":"cmdb.city",                  # this field will be exported as object cmdb.city -> "cmdb":{"city":"value"}
     "group":"CMDB"
 },
 {
@@ -457,8 +457,8 @@ Together these two fields will become
 }
 ```
 ### cascaded dropdowns
-Using the **$(fieldname)** placeholders you can create cascaded dropdown fields
-The example below will show datacenters that below the selected city.  You can play with the property placeholderColumn on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the **$(record.column)** notation.
+Using the `$(fieldname)` placeholders you can create cascaded dropdown fields
+The example below will show datacenters that below the selected city.  You can play with the property `placeholderColumn` on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the `$(record.column)` notation.
 ```perl
 {
     "type":"query",
@@ -493,7 +493,7 @@ holds the value
 is used as preview on the dropdown box
 #### placeholderColumn property
 is used for replacing $(field) placeholders
-**The placeholderColumn can be replaced by reference the column in the placeholder using a "dot"-notation like $(city.id)**
+**The placeholderColumn can be replaced by reference the column in the placeholder using a "dot"-notation like `$(city.id)`**
 #### columns property
 an array of columns to show in the dropdown
 #### examples
@@ -537,7 +537,7 @@ Using query fields you can set default to
 * **array** : an array of strings (same a string, but can select multiple items)
 ### Expressions
 The expression part in query and expression fields is quite powerful as it can run any piece of javascript.
-Under */server/src/functions* there is a *default.js* file that you can extend with your own functions.
+Under `/server/src/functions` there is a `default.js` file that you can extend with your own functions.
 It already contains a couple of interesting and powerfull functions you can use and learn from.
 
 #### Inline expressions
