@@ -429,7 +429,7 @@ Using the group-property you can group fields together
 }
 ```
 ### Modelling fields
-You can decide the structure of the json-result by specifying the "model" property.
+You can decide the structure of the json-result by specifying the `model` property.
 ```perl
 {
     "type":"text",
