@@ -495,7 +495,7 @@ is used as preview on the dropdown box
 #### placeholderColumn property
 is used for replacing $(field) placeholders
 
-**The placeholderColumn can be replaced by reference the column in the placeholder using a "dot"-notation like `$(city.id)`**
+**The placeholderColumn can be replaced by referencing the column in the placeholder using a "dot"-notation like `$(city.id)`**
 #### columns property
 an array of columns to show in the dropdown
 #### examples
