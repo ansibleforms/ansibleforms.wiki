@@ -446,7 +446,7 @@ You can decide the structure of the json-result by specifying the `model` proper
     "label":"Datacenter",
     "default":"",
     "required":true,
-    "model":"cmdb.datacenter",           # this field will be exported as object cmdb.datacenter/ "cmdb":{"datacenter":"value"}
+    "model":"cmdb.datacenter",           # this field will be exported as object cmdb.datacenter -> "cmdb":{"datacenter":"value"}
     "group":"CMDB"
 }
 ```
@@ -478,7 +478,7 @@ The example below will show datacenters that below the selected city.  You can p
     "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
     "name":"datacenter_name",
     "label":"Select a datacenter",
-    "default":"\_\_auto\_\_",       # default can be "\_\_auto\_\_" (first item) or "\_\_all\_\_" (all items) or "\_\_none\_\_" (no default)
+    "default":"__auto__",       # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
     "multiple":true,
     "outputObject":true,
     "required":true,
@@ -494,6 +494,7 @@ holds the value
 is used as preview on the dropdown box
 #### placeholderColumn property
 is used for replacing $(field) placeholders
+
 **The placeholderColumn can be replaced by reference the column in the placeholder using a "dot"-notation like `$(city.id)`**
 #### columns property
 an array of columns to show in the dropdown
