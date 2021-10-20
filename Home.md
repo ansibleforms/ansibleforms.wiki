@@ -522,7 +522,7 @@ an array of columns to show in the dropdown
 //or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  # or reference the column in the placeholder
     "name":"datacenter_name",
     "label":"Select a datacenter",
-    "default":"\_\_auto\_\_",       # default can be "\_\_auto\_\_" (first item) or "\_\_none\_\_" (no default)
+    "default":"__auto__",       # default can be "__auto__" (first item) or "__none__" (no default)
     "multiple":true,
     "outputObject":true,
     "required":true,
@@ -569,7 +569,8 @@ And know that you can always use placeholders in the expressions
 ```
 
 ```perl
-"fn.fnRestBasic('get','https://resturl/api/','','MYREST','.records[].name','(a, b) => a.name< b.name && 1 || -1','x => {var tmp={};tmp.name=\"I love \" + x.name;return tmp}')
+"fn.fnRestBasic('get','https://resturl/api/','','MYREST','.records[].name','(a, b) => a.name< b.name && 1 || -1','x => {var tmp={};tmp.name=\"I love \" + x.name;return tmp}')"
+
 # output : a full json object coming from rest, json transformed with jq, result sorted and transformed by javascript.
 
 # fn.fnRestBasic(method,url,body,credentialname,jq-expression,sort-js,map-js)
