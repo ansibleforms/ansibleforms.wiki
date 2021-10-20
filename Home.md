@@ -276,6 +276,7 @@ The query field can be used in 2 ways.
 	* **array of items** : an array of strings, integers, ...
 	* **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
 	* **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
+
 The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.  See more on expression in the expressions-section.
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
