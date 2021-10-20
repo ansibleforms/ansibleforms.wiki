@@ -580,7 +580,7 @@ And know that you can always use placeholders in the expressions
 # - credential-name : it will lookup the credentials as environment variable, MYREST => will take CUSTOM_MYREST_USERNAME & CUSTOM_MYREST_PASSWORD
 # - jq-expression : an optional jq-expression [About jq](https://stedolan.github.io/jq/), try it out with [jqplay](https://jsplay.org)
 # - sort-js : a sort javascript routine that will be run on the result as : result.sort(myroutine)
-# - map-js : a map javascript routing that will be run on the result as : result.map(myroutine)
+# - map-js : a map javascript routine that will be run on the result as : result.map(myroutine)
 
 ```
 
