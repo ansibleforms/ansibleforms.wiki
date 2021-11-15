@@ -19,16 +19,15 @@ These are the environment variables required for the AnsibleForms node.js applic
 # LOG_CONSOLE_LEVEL=silly
 
 # secure api with Json Web Tokens using token secret
-ACCESS_TOKEN_SECRET=MyAccessTokenSecret
-ACCESS_TOKEN_EXPIRATION=5m
-ACCESS_TOKEN_REFRESH_EXPIRATION=72h
-
-# connect to AWX
-AWX_HOST=http://172.16.50.1
-AWX_TOKEN=MyAwxAccessToken
+# ACCESS_TOKEN_SECRET=MyAccessTokenSecret
+# ACCESS_TOKEN_EXPIRATION=5m
+# ACCESS_TOKEN_REFRESH_EXPIRATION=72h
 
 # connect to local ansible
 # ANSIBLE_PATH=/srv/apps/ansibleforms/server/persistent/playbooks
+
+# the encryption secret for database encryption
+# ENCRYPTION_SECRET=vOVH6sdmpNWjRRIqCc7rdxs01lwHzfr3
 
 # database connection for local user authentication
 DB_HOST=172.16.50.1
