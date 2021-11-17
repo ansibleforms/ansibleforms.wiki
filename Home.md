@@ -14,8 +14,7 @@ These are the environment variables required for the AnsibleForms node.js applic
 # logging setting
 # options are error,warn,info,http,verbose,debug,silly
 # LOG_LEVEL=silly
-# LOG_ERRORPATH=/srv/apps/ansibleforms/server/persistent/logs/ansible_forms_error.log
-# LOG_PATH=/srv/apps/ansibleforms/server/persistent/logs/ansible_forms.log
+# LOG_PATH=/srv/apps/ansibleforms/server/persistent/logs
 # LOG_CONSOLE_LEVEL=silly
 
 # secure api with Json Web Tokens using token secret
