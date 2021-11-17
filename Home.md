@@ -29,9 +29,9 @@ These are the environment variables required for the AnsibleForms node.js applic
 # ENCRYPTION_SECRET=vOVH6sdmpNWjRRIqCc7rdxs01lwHzfr3
 
 # database connection for local user authentication
-DB_HOST=172.16.50.1
+DB_HOST=192.168.0.1
 DB_USER=root
-DB_PASSWORD=Netapp12
+DB_PASSWORD=MyPassword
 ```
 
 # Forms.json
