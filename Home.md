@@ -546,7 +546,7 @@ And know that you can always use placeholders in the expressions
 # - method : get,post,put,delete
 # - url : url to restapi (can for example contain a placeholder like 'https://$(serverfield.fqdn)/api/'
 # - body : in case of post and put
-# - credential-name : it will lookup the credentials as environment variable, MYREST => will take CUSTOM_MYREST_USER & CUSTOM_MYREST_PASSWORD
+# - credential-name : it will lookup the credentials as you have saved in the gui
 # - jq-expression : an optional jq-expression [About jq](https://stedolan.github.io/jq/), try it out with [jqplay](https://jsplay.org)
 # - sort-js : a sort javascript routine that will be run on the result as : result.sort(myroutine)
 # - map-js : a map javascript routine that will be run on the result as : result.map(myroutine)
