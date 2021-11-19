@@ -7,9 +7,9 @@ These are the environment variables required for the AnsibleForms node.js applic
 # HTTPS_KEY=/srv/apps/ansibleforms/server/persistent/certificates/key.pem
 # HTTPS_CERT=/srv/apps/ansibleforms/server/persistent/certificates/cert.pem
 
-# path of the forms.json file, best is to put this on a persistent volume
+# path of the forms.yaml file, best is to put this on a persistent volume
 # so it can be externalized in case this app is containerized
-# FORMS_PATH=/srv/apps/ansibleforms/server/persistent/forms.json
+# FORMS_PATH=/srv/apps/ansibleforms/server/persistent/forms.yaml
 
 # logging setting
 # options are error,warn,info,http,verbose,debug,silly
@@ -34,92 +34,84 @@ DB_USER=root
 DB_PASSWORD=MyPassword
 ```
 
-# Forms.json
-The forms.json file is validated against a json scheme and needs to be very precise.  This documentation breaks down the format piece by piece.
+# Forms.yaml
+The forms.yaml file is validated against a json scheme and needs to be very precise.  This documentation breaks down the format piece by piece.
 The json format contains out of 3 major parts
-```perl
-{
-    "categories": [...],  # a list of category objects
-    "roles": [...],       # a list of role objects
-    "forms": [...]        # a list of form objects
-}
+```yaml
+---
+categories: # a list of category objects
+roles:      # a list of role objects
+forms:      # a list of form objects
 ```
 ## Category object
 A category contains a `name` and `icon` property.  The idea is to visually group forms together.
 The icon is based on FontAwesome [https://fontawesome.com](https://fontawesome.com).
 **_The "Default" category is mandatory and is automatically used for forms missing the categories property_**.
-```perl
-    /* example categories */
-    {
-        "name": "Default",      # the Default role is mandatory
-        "icon": "bars"
-    },
-    {
-        "name": "Provisioning",
-        "icon": "pencil"
-    },
-    {
-        "name": "Decommissioning",
-        "icon": "trash-alt"
-    }
+```yaml
+# an example
+categories:
+- name: Default          # is mandatory
+  icon: bars
+- name: Provisioning
+  icon: pencil-alt
+- name: Decommissioning
+  icon: trash-alt
 ```
 ## Role object
 A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with `local/` or `ldap/`.  The role "public" with an empty "groups" array is mandatory to allow public access.
-```perl
-    /* example roles */
-    {
-        "name": "admin",
-        "groups": [
-            "local/admins",
-            "ldap/Domain Admins"
-        ]
-    },
-    {
-        "name": "operator",
-        "groups": [
-            "local/operators"
-        ]
-    },
-    {
-        "name": "public",          # the public role is mandatory
-        "groups": []
-    }
+```yaml
+# an example
+roles:
+- name: admin
+  groups:
+  - local/admins
+  - ldap/Domain Admins
+- name: operator
+  groups:
+  - local/operator
+- name: demo
+  groups:
+  - local/demo
+- name: public        # is mandatory
+  groups: []
 ```
 ## Form object
 A form object describes a form.
 ### Ansible form
-```perl
-    /* a form example for ansible
-    {
-        "name":         "Create a vm",
-        "roles":        ["vmware"],                       # reference to roles defined earlier
-        "description":  "Create a new virtual machine",
-        "tileClass":    "has-background-success-light",   # a bulma background color style (https://bulma.io)
-        "icon":         "computer",                       # a font awesome icon
-        "categories":   ["demo","provisioning"],          # reference to categories defined earlier
-        "type":         "ansible",                        # type is awx or ansible
-        "playbook":     "playbook_vm.yml",                # playbook to launch (only if type = ansible)
-        "inventory":    "inventory.yml",                  # optional ansible inventory file
-        "tags":         "vm,create",                      # optional ansible tags (comma separated)
-        "fields":       [...]                             # list of field objects
-    }
+```yaml
+# an exaple
+forms:
+  - name: Create a vm
+    roles:                                         # reference to roles defined earlier
+    - vmware
+    description: Create a virtual machine
+    icon: computer                                 # a font awesome icon
+    categories:                                    # reference to categories defined earlier
+    - Demo
+    - Vmware
+    tileClass: has-background-success-light        # a bulma background color style (https://bulma.io)
+    playbook: playbook_vm.yml                      # playbook to launch (only if type = ansible)
+    inventory: inventory.yml                       # optional ansible inventory file
+    tags: vm,create                                # optional ansible tags (comma separated)
+    type: ansible                                  # type is awx or ansible
+    fields:                                        # list of field objects
 ```
 ### AWX form
-```perl
-    /* a form example for awx
-    {
-        "name":        "Delete a vm",
-        "roles":       ["vmware"],                       # reference to roles defined earlier
-        "description": "Delete a new virtual machine",
-        "tileClass":   "has-background-danger",          # a bulma background color style (https://bulma.io)
-        "image":       "https://picsum.photos/64",       # an image url to a square image (can be base64 format)
-        "categories":  ["demo","decommissioning"],       # reference to categories defined earlier
-        "type":        "awx",                            # type is awx or ansible
-        "template":    "template_vm",                    # template to launch (only if type = awx)
-        "inventory":   "inventory.yml",                  # optional ansible inventory file
-        "tags":        "vm,delete",                      # optional ansible tags (comma separated)
-        "fields":      [...]                             # list of field objects
-    }
+```yaml
+  - name: Delete a vm
+    roles:                                         # reference to roles defined earlier
+    - vmware
+    description: Delete a virtual machine
+    image: https://picsum.photos/64                # an image url (can be base64)
+    categories:                                    # reference to categories defined earlier
+    - Demo
+    - Vmware
+    tileClass: has-background-danger               # a bulma background color style (https://bulma.io)
+    template: remove_vm                            # template to launch (only if type = awx)
+    inventory: inventory.yml                       # optional ansible inventory file
+    tags: vm,delete                                # optional ansible tags (comma separated)
+    type: awx                                      # type is awx or ansible
+    fields:                                        # list of field objects
 ```
 ## Field object
 A field object describes a field in a form.  Depending on the field element and type, several properties are required or optional.
@@ -136,105 +128,103 @@ Currently the following fields are supported :
 The properties are self explanatory.
 
 ### Text field
-```perl
-{
-    "type":"text",
-    "name":"username",
-    "label":"Username",
-    "default":"ansibleguy",
-    "placeholder":"type a username",
-    "required":true,
-    "minLength":4,
-    "maxLength":10,
-    "regex":"^[a-zA-Z]*$",
-    "regexDescription":"Must be alpha numeric",
-    "icon":"user",
-    "help":"A help message"
-}
+```yaml
+  - type: text
+    name: username
+    label: Username
+    default: ansibleguy
+    placeholder: type a username
+    required: true
+    minLength: 4
+    maxLength: 10
+    regex: "^[a-zA-Z]*$"
+    regexDescription: Must be alpha numeric
+    icon: user
+    help: A help message
 ```
 ### Number field
-```perl
-{
-    "type":"number",
-    "name":"numberfield",
-    "label":"Number",
-    "default":"1",
-    "required":true,
-    "minValue":0,
-    "maxValue":10,
-    "help":"A help message"
-}
+```yaml
+  - type: number
+    name: numberfield
+    label: Number
+    default: '1'
+    required: true
+    minValue: 0
+    maxValue: 10
+    help: A help message
 ```
 ### Password field
-```perl
-{
-    "type":"password",
-    "name":"password",
-    "label":"Password",
-    "default":"",
-    "required":true,
-    "minLength":8,
-    "maxLength":20,
-    "regex":"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\\$%\\^&\\*])",
-    "regexDescription":"Must contain at least 1 numeric, 1 special, 1 upper and 1 lower character",
-    "icon":"lock"
-},
-{
-    "type":"password",
-    "name":"password_verify",
-    "label":"Verify Password",
-    "default":"",
-    "sameAs":"password",         # sameas-validation : value must be the same as the field 'password'
-    "icon":"lock"
-}
+```yaml
+  - type: password
+    name: mypassword
+    label: Password
+    default: ''
+    required: true
+    minLength: 8
+    maxLength: 20
+    regex: "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\\$%\\^&\\*])"
+    regexDescription: Must contain at least 1 numeric, 1 special, 1 upper and 1 lower
+      character
+    icon: lock
+  - type: password
+    name: mypassword_verify
+    label: Verify Password
+    default: ''
+    sameAs: mypassword       # sameas-validation : value must be the same as the field 'password'
+    icon: lock
 ```
 ### enum field
 The enum field is a simple predefined dropdown.  You can easily replace it with the expression-based query-field.
-```perl
-{
-    "type":"enum",
-    "name":"country",
-    "label":"Country",
-    "default":"belgium",
-    "values":["belgium","netherlands"],
-    "required":true
-}
+```yaml
+  - type: enum
+    name: country
+    label: Country
+    default: belgium
+    values:
+    - belgium
+    - netherlands
+    required: true
 ```
 ### multi enum field
-```perl
-{
-    "type":"enum",
-    "name":"languages",
-    "label":"Languages",
-    "default":[],                   # multi enum returns an array, so default must be array too
-    "values":["english","dutch","french","spanish","german","swedish","chinese"],
-    "multiple":true,
-    "size":4,
-    "required":true,
-    "icon":"flag",
-    "help":"You can select multiple languages if you want !"
-}
+```yaml
+  - type: enum
+    name: languages
+    label: Languages
+    default: []       # multi requires array as default
+    values:
+    - english
+    - dutch
+    - french
+    - spanish
+    - german
+    - swedish
+    - chinese
+    multiple: true
+    size: 4
+    required: true
+    icon: flag
+    help: You can select multiple languages if you want !
 ```
 ### radio field
-```perl
-{
-    "type":"radio",
-    "name":"linuxfavourite",
-    "label":"Choose your favorite linux flavour",
-    "values":["CentOS","Ubuntu","Red Hat","Debian"],
-    "default":"CentOS",
-    "required":true
-}
+```yaml
+  - type: radio
+    name: linuxfavourite
+    label: Choose your favorite linux flavour
+    values:
+    - CentOS
+    - Ubuntu
+    - Red Hat
+    - Debian
+    default: CentOS
+    required: true
 ```
 ### checkbox field
-```perl
-{
-    "type":"checkbox",
-    "name":"areyousure",
-    "label":"Confirmation",
-    "default":false,
-    "placeholder":"are you sure?"
-}
+```yaml
+  - type: checkbox
+    name: areyousure
+    label: Confirmation
+    default: false
+    placeholder: are you sure?
 ```
 ### query field
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
@@ -261,29 +251,29 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 * **columns** : see more info the section about columns
 * **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 
-```perl
-{
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select name from cmdb.city",
-    "name":"city_name",
-    "label":"Select a city",
-    "default":"Amsterdam",
-    "required":true,
-    "multiple":true,     # allow multiple values
-    "outputObject":true  # output full db-records instead of single values (single is first column)
-},
-{
-    "type":"query",
-    "expression":"['item1','item2','item3','$(otherfield)']",    # the expression
-    "name":"expression1",
-    "label":"Select an item",
-    "default":["item1","item2"],    # if multiple is true, you can assign an array for defaults.  defaults are always against the first column.
-    "required":true,
-    "multiple":true,     # allow multiple values
-    "outputObject":true, # output full db-records instead of single values (single is first column)
-    "columns":["name","title"]      # you can choose which columns are shown, but know that all values are outputted if `outputObject` is true.
-}
+```yaml
+  - type: query
+    dbConfig: CONN1
+    query: select name from cmdb.city
+    name: city_name
+    label: Select a city
+    default: Amsterdam
+    required: true
+    multiple: true           # allow multiple values
+    outputObject: true       # output full db-records instead of single values (single is first column)
+  - type: query
+    expression: "['item1','item2','item3','$(otherfield)']" # the expression
+    name: expression1
+    label: Select an item
+    default:  # if multiple is true, you can assign an array for defaults.  defaults are always against the first column.
+    - item1
+    - item2
+    required: true
+    multiple: true           # allow multiple values
+    outputObject: true       # output full json-objects instead of single values (single is first column)
+    columns:                 # you can choose which columns are shown, but know that all values are outputted if `outputObject` is true
+    - name
+    - title
 ```
 ### expression field
 The expression field is always a **read-only** field.  The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
@@ -291,169 +281,140 @@ However, the expression field will only try to visualize the content as a string
 The expression itself is pure javascript.  You can do inline javascript or you can use a function.
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
-```perl
-{
-    "type":"number",
-    "name":"numberfield",
-    "label":"Number",
-    "default":"1",
-    "required":true,
-    "minValue":0,
-    "maxValue":10
-},
-{
-    "type":"expression",
-    "hide":false,
-    "name":"multiply",
-    "label":"Multiply Example",
-    "default":false,
-    "expression":"$(numberfield)??0 * 100"   # any javascript expression, use `$(fieldname)` to reference a another field
-},
-{
-    "type":"expression",
-    "hide":false,
-    "name":"multiply",
-    "label":"Multiply Example",
-    "default":false,
-    "expression":"fn.ForeignFunction()"   # any expression can be used, this can also be a function that retrieve rest-api information.
-},
-{
-    "type":"expression",
-    "hide":false,
-    "name":"pi",
-    "default":"",
-    "label":"The number PI",
-    "expression":"Math.PI"     # reference anything javascript has to offer
-}
+```yaml
+  - type: number
+    name: numberfield
+    label: Number
+    default: '1'
+    required: true
+    minValue: 0
+    maxValue: 10
+  - type: expression
+    hide: false
+    name: multiply
+    label: Multiply Example
+    default: false
+    expression: "$(numberfield)??0 * 100"  # any javascript expression, use `$(fieldname)` to reference a another field
+  - type: expression
+    hide: false
+    name: multiply
+    label: Multiply Example
+    default: false
+    expression: fn.ForeignFunction()      # any expression can be used, this can also be a function (but it must be written)
+  - type: expression
+    hide: false
+    name: pi
+    default: ''
+    label: The number PI
+    expression: Math.PI                   # reference anything javascript has to offer out of the box
 ```
 ### Placeholders
 Query and Expression fields can reference other fields in the form using the `$(field)` placeholder-format.  If the reference field is multicolumn, you can reference a column on using the format `$(field.column)`.
 ### Ignore placeholder errors
 When using expressions (`query` or `expression` field), and you are using the javascript expression property, by default the field is set to "loading" if one or more placeholders cannot resolve.
 You can override this behaviour and have bad placeholders replaced by 'undefined', by setting the `ignoreIncomplete` property to true.  Of course your javascript expression will need to handle the undefined values and (as always) catch and log errors.
-```perl
-{
-    "type":"number",
-    "name":"numberfield",
-    "label":"Number",
-    "default":"1",
-    "required":false,
-    "minValue":0,
-    "maxValue":10
-},
-{
-    "type":"expression",
-    "hide":false,
-    "name":"multiply",
-    "label":"Multiply Example",
-    "default":false,
-    "expression":"($(numberfield)??0)*100",  # node the "??0", this defaults to 0 if numberfield is undefined
-    "ignoreIncomplete":true
-}
+```yaml
+- type: number
+  name: numberfield
+  label: Number
+  default: '1'
+  required: false
+  minValue: 0
+  maxValue: 10
+- type: expression
+  hide: false
+  name: multiply
+  label: Multiply Example
+  default: false
+  expression: "($(numberfield)??0)*100" # note the "??0", this defaults to 0 if numberfield is undefined
+  ignoreIncomplete: true
 ```
 ### Dependencies
 You can make fields dependent on others (make the visible/invisible)
-```perl
-{
-    "type":"checkbox",
-    "name":"createstorage",
-    "label":"Storage",
-    "default":true,
-    "placeholder":"Create Storage ?"
-},
-{
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select name from storage.cluster",
-    "name":"cluster_name",
-    "label":"Select a cluster",
-    "default":"cluster1",
-    "required":true,
-    "dependencies":[                   # add a list of dependencies
-      {
-        "name":"createstorage",        # reference field it depends on
-        "values":[true]                # values of the reference field that are valid
-      }
-    ]
-}
+```yaml
+  - type: checkbox
+    name: createstorage
+    label: Storage
+    default: true
+    placeholder: Create Storage ?
+  - type: query
+    dbConfig: CONN1
+    query: select name from storage.cluster
+    name: cluster_name
+    label: Select a cluster
+    default: cluster1
+    required: true
+    dependencies:         # add a list of dependencies
+    - name: createstorage # reference field it depends on
+      values:             # values of the reference field that are valid
+      - true
 ```
 ### Grouping fields
 Using the group-property you can group fields together
-```perl
-{
-    "type":"checkbox",
-    "name":"createstorage",
-    "label":"Storage",
-    "group":"Choices",                    # add field to group "Choices"
-    "default":true,
-    "placeholder":"Create Storage ?"
-},
-{
-    "type":"checkbox",
-    "name":"showcmdb",
-    "label":"Cmdb",
-    "group":"Choices",                    # add field to group "Choices"
-    "default":false,
-    "placeholder":"Show CMDB information ?"
-}
+```yaml
+  - type: checkbox
+    name: createstorage
+    label: Storage
+    group: Choices   # add to group 'Choices'
+    default: true
+    placeholder: Create Storage ?
+  - type: checkbox
+    name: showcmdb
+    label: Cmdb
+    group: Choices   # add to group 'Choices'
+    default: false
+    placeholder: Show CMDB information ?
 ```
 ### Modelling fields
 You can decide the structure of the json-result by specifying the `model` property.
-```perl
-{
-    "type":"text",
-    "name":"city_name",
-    "label":"City",
-    "default":"Amsterdam",
-    "required":true,
-    "model":"cmdb.city",                  # this field will be exported as object cmdb.city -> "cmdb":{"city":"value"}
-    "group":"CMDB"
-},
-{
-    "type":"text",
-    "name":"datacenter_name",
-    "label":"Datacenter",
-    "default":"",
-    "required":true,
-    "model":"cmdb.datacenter",           # this field will be exported as object cmdb.datacenter -> "cmdb":{"datacenter":"value"}
-    "group":"CMDB"
-}
+```yaml
+  - type: text
+    name: city_name
+    label: City
+    default: Amsterdam
+    required: true
+    model: cmdb.city       # this field will be exported as object cmdb.city -> "cmdb":{"city":"value"}
+    group: CMDB
+  - type: text
+    name: datacenter_name
+    label: Datacenter
+    default: ''
+    required: true
+    model: cmdb.datacenter # this field will be exported as object cmdb.datacenter -> "cmdb":{"datacenter":"value"}
+    group: CMDB
 ```
 Together these two fields will become
 ```perl
-"cmdb":{
-   "city":"_cityvalue_",
-   "datacenter":"_datacentervalue_"
-}
+  "cmdb":{
+     "city":"_cityvalue_",
+     "datacenter":"_datacentervalue_"
+  }
 ```
 ### cascaded dropdowns
 Using the `$(fieldname)` placeholders you can create cascaded dropdown fields
 The example below will show datacenters that below the selected city.  You can play with the property `placeholderColumn` on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the `$(record.column)` notation.
-```perl
-{
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select name from cmdb.city",
-    "name":"city_name",
-    "label":"Select a city",
-    "default":"Amsterdam",
-    "required":true,
-    "model":"cmdb.city",
-    "group":"CMDB"
-},
-{
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id and city.name='$(city_name)'",
-    "name":"datacenter_name",
-    "label":"Select a datacenter",
-    "default":"__auto__",       # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
-    "multiple":true,
-    "outputObject":true,
-    "required":true,
-    "model":"cmdb.datacenter",
-    "group":"CMDB"
-}
+```yaml
+  - type: query
+    dbConfig: CONN1
+    query: select name from cmdb.city
+    name: city_name
+    label: Select a city
+    default: Amsterdam
+    required: true
+    model: cmdb.city
+    group: CMDB
+  - type: query
+    dbConfig: CONN1
+    query: select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id
+      and city.name='$(city_name)'
+    name: datacenter_name
+    label: Select a datacenter
+    default: __auto__    # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
+    multiple: true
+    outputObject: true
+    required: true
+    model: cmdb.datacenter
+    group: CMDB
 ```
 ### Multi-column queries
 Using properties you can control (assuming your query has multiple columns) which column :
@@ -468,36 +429,36 @@ is used for replacing $(field) placeholders
 #### columns property
 an array of columns to show in the dropdown
 #### examples
-```perl
-{
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select id,name,description from cmdb.city",
-    "name":"city",
-    "label":"Select a city",
-    "default":"Amsterdam",   # evaluated against valueColumn
-    "required":true,
-    "model":"cmdb.city",
-    "group":"CMDB",
-    "valueColumn":"name",              # we choose the name column as value for placeholders
-    "placeholderColumn":"id",          # we can reference the id by using $(city)
-    "previewColumn":"description",     # when you select a value, the dropdown will show description
-    "columns":["name","description"]   # we hide id
-},
-{
-    "type":"query",
-    "dbConfig":"CONN1",
-    "query":"select name from cmdb.datacenter where datacenter.city_id=$(city)",   # this cascaded dropdown will react using "id" as placeholder
-//or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  # or reference the column in the placeholder
-    "name":"datacenter_name",
-    "label":"Select a datacenter",
-    "default":"__auto__",       # default can be "__auto__" (first item) or "__none__" (no default)
-    "multiple":true,
-    "outputObject":true,
-    "required":true,
-    "model":"cmdb.datacenter",
-    "group":"CMDB"
-}
+```yaml
+  - type: query
+    dbConfig: CONN1
+    query: select id,name,description from cmdb.city
+    name: city
+    label: Select a city
+    default: Amsterdam         # evaluated against valueColumn
+    required: true
+    model: cmdb.city
+    group: CMDB
+    valueColumn: name          # we choose the name column as value for placeholders
+    placeholderColumn: id      # we can reference the id by using $(city)
+    previewColumn: description # when you select a value, the dropdown will show description
+    columns:                   # we hide id
+    - name
+    - description
+  - type: query
+    dbConfig: CONN1
+    query: select name from cmdb.datacenter where datacenter.city_id=$(city)
+  # this cascaded dropdown will react using "id" as placeholder
+  # or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
+  # or reference the column in the placeholder                            
+    name: datacenter_name
+    label: Select a datacenter
+    default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
+    multiple: true
+    outputObject: true
+    required: true
+    model: cmdb.datacenter
+    group: CMDB
 ```
 ### Default values
 Using query fields you can set default to
@@ -513,7 +474,7 @@ It already contains a couple of interesting and powerfull functions you can use 
 
 #### Inline expressions
 Obviously you can use inline expressions like :
-```perl
+```yaml
 "'$(field1)_$(field2)'"
 # field1 = "ansible"
 # field2 = "forms"
@@ -528,7 +489,7 @@ Obviously you can use inline expressions like :
 the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
 And know that you can always use placeholders in the expressions
 
-```perl
+```yaml
 "fn.fnReadJsonFile('/tmp/file.json','.[].name')"
 
 # fn.fnReadJsonFile(path,jq-expression)
@@ -537,7 +498,7 @@ And know that you can always use placeholders in the expressions
 
 ```
 
-```perl
+```yaml
 "fn.fnRestBasic('get','https://resturl/api/','','MYREST','.records[].name','(a, b) => a.name< b.name && 1 || -1','x => {var tmp={};tmp.name=\"I love \" + x.name;return tmp}')"
 
 # output : a full json object coming from rest, json transformed with jq, result sorted and transformed by javascript.
@@ -553,7 +514,7 @@ And know that you can always use placeholders in the expressions
 
 ```
 
-```perl
+```yaml
 "fn.fnGetNumberedName(['server001','server002','server005'],'server###','server001',false)"
 # output : "server006"
 
