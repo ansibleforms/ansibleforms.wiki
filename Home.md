@@ -85,6 +85,9 @@ forms:
     roles:                                         # reference to roles defined earlier
     - vmware
     description: Create a virtual machine
+    help: >
+      This Form creates a virtual machine.  it will connect to `vcenter`.  This help is Markdown
+      so you can use **markdown** markup to highlight __certain words__.
     icon: computer                                 # a font awesome icon
     categories:                                    # reference to categories defined earlier
     - Demo
@@ -102,6 +105,7 @@ forms:
     roles:                                         # reference to roles defined earlier
     - vmware
     description: Delete a virtual machine
+    help: This Form deletes a virtual machine.  
     image: https://picsum.photos/64                # an image url (can be base64)
     categories:                                    # reference to categories defined earlier
     - Demo
