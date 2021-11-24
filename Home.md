@@ -231,10 +231,10 @@ The query field will create a powerfull dropdown box with multi-column and multi
 The query field can be used in 2 ways.
 * **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.
 * **expression** : you can use the `expression` property to create data.  in this case the output of the expression can be :
-	* **single item** : a single item like a string, integer, ...
-	* **array of items** : an array of strings, integers, ...
-	* **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
-	* **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
+    * **single item** : a single item like a string, integer, ...
+    * **array of items** : an array of strings, integers, ...
+    * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
+    * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
 
 The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.  See more on expression in the expressions-section.
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
@@ -254,8 +254,8 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 ```yaml
   - type: query
     dbConfig: 
-	  name: CONN1
-	  type: mysql	
+      name: CONN1
+      type: mysql   
     query: select name from cmdb.city
     name: city_name
     label: Select a city
@@ -341,8 +341,8 @@ You can make fields dependent on others (make the visible/invisible)
     placeholder: Create Storage ?
   - type: query
     dbConfig: 
-	  name: CONN1
-	  type: mysql
+      name: CONN1
+      type: mysql
     query: select name from storage.cluster
     name: cluster_name
     label: Select a cluster
@@ -400,8 +400,8 @@ The example below will show datacenters that below the selected city.  You can p
 ```yaml
   - type: query
     dbConfig: 
-	  name: CONN1
-	  type: mysql
+      name: CONN1
+      type: mysql
     query: select name from cmdb.city
     name: city_name
     label: Select a city
@@ -411,8 +411,8 @@ The example below will show datacenters that below the selected city.  You can p
     group: CMDB
   - type: query
     dbConfig: 
-	  name: CONN1
-	  type: mysql
+      name: CONN1
+      type: mysql
     query: select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id
       and city.name='$(city_name)'
     name: datacenter_name
@@ -440,8 +440,8 @@ an array of columns to show in the dropdown
 ```yaml
   - type: query
     dbConfig: 
-	  name: CONN1
-	  type: mysql
+      name: CONN1
+      type: mysql
     query: select id,name,description from cmdb.city
     name: city
     label: Select a city
@@ -457,8 +457,8 @@ an array of columns to show in the dropdown
     - description
   - type: query
     dbConfig: 
-	  name: CONN1
-	  type: mysql
+      name: CONN1
+      type: mysql
     query: select name from cmdb.datacenter where datacenter.city_id=$(city)
   # this cascaded dropdown will react using "id" as placeholder
   # or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
