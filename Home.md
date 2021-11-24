@@ -229,7 +229,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 ### query field
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.
-* **database query** : you can use the `query` and `dbConfig` property to query a mysql server.
+* **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.
 * **expression** : you can use the `expression` property to create data.  in this case the output of the expression can be :
 	* **single item** : a single item like a string, integer, ...
 	* **array of items** : an array of strings, integers, ...
@@ -253,7 +253,9 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 
 ```yaml
   - type: query
-    dbConfig: CONN1
+    dbConfig: 
+	  name: CONN1
+	  type: mysql	
     query: select name from cmdb.city
     name: city_name
     label: Select a city
@@ -338,7 +340,9 @@ You can make fields dependent on others (make the visible/invisible)
     default: true
     placeholder: Create Storage ?
   - type: query
-    dbConfig: CONN1
+    dbConfig: 
+	  name: CONN1
+	  type: mysql
     query: select name from storage.cluster
     name: cluster_name
     label: Select a cluster
@@ -395,7 +399,9 @@ Using the `$(fieldname)` placeholders you can create cascaded dropdown fields
 The example below will show datacenters that below the selected city.  You can play with the property `placeholderColumn` on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the `$(record.column)` notation.
 ```yaml
   - type: query
-    dbConfig: CONN1
+    dbConfig: 
+	  name: CONN1
+	  type: mysql
     query: select name from cmdb.city
     name: city_name
     label: Select a city
@@ -404,7 +410,9 @@ The example below will show datacenters that below the selected city.  You can p
     model: cmdb.city
     group: CMDB
   - type: query
-    dbConfig: CONN1
+    dbConfig: 
+	  name: CONN1
+	  type: mysql
     query: select datacenter.name from cmdb.datacenter,cmdb.city where datacenter.city_id=city.id
       and city.name='$(city_name)'
     name: datacenter_name
@@ -431,7 +439,9 @@ an array of columns to show in the dropdown
 #### examples
 ```yaml
   - type: query
-    dbConfig: CONN1
+    dbConfig: 
+	  name: CONN1
+	  type: mysql
     query: select id,name,description from cmdb.city
     name: city
     label: Select a city
@@ -446,7 +456,9 @@ an array of columns to show in the dropdown
     - name
     - description
   - type: query
-    dbConfig: CONN1
+    dbConfig: 
+	  name: CONN1
+	  type: mysql
     query: select name from cmdb.datacenter where datacenter.city_id=$(city)
   # this cascaded dropdown will react using "id" as placeholder
   # or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
