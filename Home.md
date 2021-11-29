@@ -4,5 +4,5 @@ The ansibleforms application can be tuned in 3 ways
 
 * [**The environment variables**](https://github.com/ansibleguy76/ansibleforms/wiki/Environment-variables)
 * [**The forms.yaml**](https://github.com/ansibleguy76/ansibleforms/wiki/Forms.yaml-file)
-* [**The GUI**]
+* [**The GUI**](https://github.com/ansibleguy76/ansibleforms/wiki/GUI)
 
