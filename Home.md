@@ -484,9 +484,16 @@ Using query fields you can set default to
 * **string** : a string value (selects based on the value of valueColumn or the first column (if valueColumn is not defined)
 * **array** : an array of strings (same a string, but can select multiple items)
 ### Expressions
-The expression part in query and expression fields is quite powerful as it can run any piece of javascript.
+The expression part in query and expression fields is quite powerful as it can run simple pieces of javascript.
 Under `/server/src/functions` there is a `default.js` file that you can extend with your own functions.
 It already contains a couple of interesting and powerfull functions you can use and learn from.
+
+#### Code injections
+Security first !  To avoid code injections the expression is sanitized
+* No multiline expressions
+* No multicommand expression (no ; allowed)
+* No functions allowed (apart from the builtin ones starting with `fn.fn` from the libarary)
+* No access to the process variables (which are the only global variables that can be read)
 
 #### Inline expressions
 Obviously you can use inline expressions like :
