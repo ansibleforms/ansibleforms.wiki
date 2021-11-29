@@ -284,7 +284,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 ### expression field
 The expression field is always a **read-only** field.  The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
 However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
-The expression itself is pure javascript.  You can do inline javascript or you can use a function.
+The expression itself is pure javascript.  But for security reasons not everything is allowed.  **Read more about expressions below**
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
 ```yaml
@@ -306,7 +306,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
     name: multiply
     label: Multiply Example
     default: false
-    expression: fn.ForeignFunction()      # any expression can be used, this can also be a function (but it must be written)
+    expression: fn.fnMyCustomFunction()      # a custom function can be used, but it must be written in the default.js
   - type: expression
     hide: false
     name: pi
