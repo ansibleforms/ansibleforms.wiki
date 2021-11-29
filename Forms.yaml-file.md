@@ -246,7 +246,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
     - name
     - title
 ```
-### expression field
+### Expression field
 The expression field is always a **read-only** field.  
 The expression can hold any type of information, array, objects, ...  And the output will takeover the information.  
 However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.  
@@ -368,7 +368,7 @@ Together these two fields will become
      "datacenter":"_datacentervalue_"
   }
 ```
-### cascaded dropdowns
+### Cascaded dropdowns
 Using the `$(fieldname)` placeholders you can create cascaded dropdown fields
 The example below will show datacenters that below the selected city.  You can play with the property `placeholderColumn` on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the `$(record.column)` notation.
 ```yaml
@@ -458,8 +458,8 @@ Using query fields you can set default to
 You can use javascript expressions to generate object-arrays.  
 These will populate your dropdown boxes.
 
-> Expression are limited for security reasons
-> Read more below about expressions
+> Expression are limited for security reasons  
+> [Read more below about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 
 #### Advanced functions
 the default.js functions are loaded as the "fn." library, so you can access the function like fn.fnName
