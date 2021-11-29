@@ -522,7 +522,7 @@ If you set the property to true, the value of the field will be replaced with a 
     - type: text
       name: credential1
       default: __self__        # __self__ => will be the credentials of the ansibleforms database
-      label: Credential 3
+      label: Credential 1
       asCredential: true
     - type: expression         # readonly
       name: credential2
