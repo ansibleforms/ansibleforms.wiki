@@ -49,7 +49,7 @@ forms:
     roles:                                         # reference to roles defined earlier
     - vmware
     description: Create a virtual machine
-    help: >
+    help: |
       This Form creates a virtual machine.  it will connect to `vcenter`.  This help is Markdown
       so you can use **markdown** markup to highlight __certain words__.
     icon: computer                                 # a font awesome icon
@@ -204,7 +204,8 @@ The query field can be used in 2 ways.
     * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
     * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
 
-The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.  See more on expression in the expressions-section.
+The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.  
+[Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)  
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
 
@@ -252,7 +253,7 @@ However, the expression field will only try to visualize the content as a string
 The expression itself is pure javascript.  
 
 > But for security reasons not everything is allowed  
-> Read more about expressions and its limitations below.  
+> [Read more about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.  
 This allows you to retrieve all kinds of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
