@@ -510,7 +510,7 @@ And know that you can always use placeholders in the expressions
 **Important** : Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
 ### Passing credentials
 The fieldtypes `text`, `password`, `expression` and `query` all support the property `asCredential` (boolean).  
-If you set the property to true, the value of the field will be replaced with a credetial object containing :
+If you set the property to true, the value of the field will be replaced with a credential object containing :
 * host
 * post
 * user
