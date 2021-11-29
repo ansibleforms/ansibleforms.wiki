@@ -1,4 +1,3 @@
-# Environment variables
 These are the environment variables required for the AnsibleForms node.js application
 ```ini
 # default node variables
