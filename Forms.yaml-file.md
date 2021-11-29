@@ -1,4 +1,3 @@
-# Forms.yaml
 The forms.yaml file is validated against a json scheme and needs to be very precise.  This documentation breaks down the format piece by piece.
 The json format contains out of 3 major parts
 ```yaml
