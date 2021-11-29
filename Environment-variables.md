@@ -1,0 +1,35 @@
+# Environment variables
+These are the environment variables required for the AnsibleForms node.js application
+```ini
+# default node variables
+# PORT=8443
+# HTTPS=1
+# HTTPS_KEY=/srv/apps/ansibleforms/server/persistent/certificates/key.pem
+# HTTPS_CERT=/srv/apps/ansibleforms/server/persistent/certificates/cert.pem
+
+# path of the forms.yaml file, best is to put this on a persistent volume
+# so it can be externalized in case this app is containerized
+# FORMS_PATH=/srv/apps/ansibleforms/server/persistent/forms.yaml
+
+# logging setting
+# options are error,warn,info,http,verbose,debug,silly
+# LOG_LEVEL=silly
+# LOG_PATH=/srv/apps/ansibleforms/server/persistent/logs
+# LOG_CONSOLE_LEVEL=silly
+
+# secure api with Json Web Tokens using token secret
+# ACCESS_TOKEN_SECRET=MyAccessTokenSecret
+# ACCESS_TOKEN_EXPIRATION=5m
+# ACCESS_TOKEN_REFRESH_EXPIRATION=72h
+
+# connect to local ansible
+# ANSIBLE_PATH=/srv/apps/ansibleforms/server/persistent/playbooks
+
+# the encryption secret for database encryption
+# ENCRYPTION_SECRET=vOVH6sdmpNWjRRIqCc7rdxs01lwHzfr3
+
+# database connection for local user authentication
+DB_HOST=192.168.0.1
+DB_USER=root
+DB_PASSWORD=MyPassword
+```
