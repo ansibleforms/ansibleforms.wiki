@@ -196,7 +196,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
 ### query field
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.
-* **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.
+* **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.  
 * **expression** : you can use the `expression` property to create data.  in this case the output of the expression can be :
     * **single item** : a single item like a string, integer, ...
     * **array of items** : an array of strings, integers, ...
@@ -223,7 +223,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
   - type: query
     dbConfig: 
       name: CONN1
-      type: mysql   
+      type: mysql   // options are mysql, mssql and postgres
     query: select name from cmdb.city
     name: city_name
     label: Select a city
