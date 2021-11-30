@@ -533,7 +533,7 @@ If you set the property to true, the value of the field will be replaced with a 
     - type: query
       dbConfig:
         type: mysql
-        name: ANSIBLEFORMS_DATABASE
+        name: ANSIBLEFORMS_DATABASE  # make sure the db credentials exist
       name: credential3
       query: "SELECT name,description FROM AnsibleForms.credentials"  # create dropdownbox with stored credentials
       label: Credential 3
