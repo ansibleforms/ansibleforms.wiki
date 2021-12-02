@@ -193,6 +193,53 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
     default: false
     placeholder: are you sure?
 ```
+### table field
+A table field allows you to manually add multi object arrays.
+```yaml
+  - type: table
+    name: member
+    label: Add club members
+    required: true
+    tableFields:
+      - name: firstname
+        label: First Name
+        type: text
+        required: true
+        default: ""
+        minLength: 2
+        regex: "[a-zA-Z]*"
+        regexDescription: Must be normal characters
+        icon: user
+      - name: lastname
+        label: Last Name
+        type: text
+        required: true
+        default: ""
+        minLength: 5
+      - name: age
+        label: How old ?
+        type: number
+        required: true
+        default: 12
+        minValue: 12
+        maxValue: 80
+      - type: enum
+        name: food
+        label: Favorite food
+        default: veggies
+        values:
+          - pasta
+          - pizza
+          - fries
+          - steak
+          - veggies
+      - name: paid
+        label: membership
+        placeholder: Paid yet ?
+        type: checkbox
+        required: true
+        default: true
+```
 ### query field
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.
