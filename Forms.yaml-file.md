@@ -508,33 +508,3 @@ And know that you can always use placeholders in the expressions
 
 ```
 **Important** : Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
-### Passing credentials
-The fieldtypes `text`, `password`, `expression` and `query` all support the property `asCredential` (boolean).  
-If you set the property to true, the value of the field will be replaced with a credential object containing :
-* host
-* post
-* user
-* password
-
-```yaml
-  # examples
-  fields:
-    - type: text
-      name: credential1
-      default: __self__        # __self__ => will be the credentials of the ansibleforms database
-      label: Credential 1
-      asCredential: true
-    - type: expression         # readonly
-      name: credential2
-      expression: "'CONN1'" 
-      label: Credential 2
-      asCredential: true
-      hide: true               # hidden on the form
-    - type: query
-      dbConfig:
-        type: mysql
-        name: ANSIBLEFORMS_DATABASE  # make sure the db credentials exist
-      name: credential3
-      query: "SELECT name,description FROM AnsibleForms.credentials"  # create dropdownbox with stored credentials
-      label: Credential 3
-```
