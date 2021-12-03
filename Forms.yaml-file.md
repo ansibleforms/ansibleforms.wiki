@@ -330,29 +330,5 @@ This allows you to retrieve all kinds of data, whether it's reading a file or ac
     label: The number PI
     expression: Math.PI                   # reference anything javascript has to offer out of the box
 ```
-### Placeholders
-
-### Dependencies
-You can make fields dependent on others (make the visible/invisible)
-```yaml
-  - type: checkbox
-    name: createstorage
-    label: Storage
-    default: true
-    placeholder: Create Storage ?
-  - type: query
-    dbConfig: 
-      name: CONN1
-      type: mysql
-    query: select name from storage.cluster
-    name: cluster_name
-    label: Select a cluster
-    default: cluster1
-    required: true
-    dependencies:         # add a list of dependencies
-    - name: createstorage # reference field it depends on
-      values:             # values of the reference field that are valid
-      - true
-```
 
 
