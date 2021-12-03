@@ -240,7 +240,7 @@ A table field allows you to manually add multi object arrays.
         required: true
         default: true
 ```
-### query field
+### query field (aka dynamic dropdown box)
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.
 * **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.  
