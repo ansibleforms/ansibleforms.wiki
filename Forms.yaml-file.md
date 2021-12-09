@@ -254,6 +254,7 @@ The expression itself is **pure javascript**.  You can do inline javascript or y
 [Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)  
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
+You can run the expression locally in the browser for simple expressions.  This is faster and there is no limitation on the expression.
 
 *Extra Options:*
 * **multiple** : allow multiple/output array format
@@ -265,6 +266,7 @@ This allows you to retrieve any kind of data, whether it's reading a file or acc
 * **previewColumn** : see more info the section about columns
 * **columns** : see more info the section about columns
 * **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
+* **runLocal** : run the expression locally
 
 ```yaml
   - type: query
