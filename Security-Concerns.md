@@ -23,3 +23,8 @@ Security first !  To avoid code injections the expression is sanitized
 * No multicommand expression (no ; allowed)
 * No functions allowed (apart from the builtin ones starting with `fn.fn` from the libarary)
 * No access to the process variables (which are the only global variables that can be read)
+
+### Run locally
+You can choose to run expressions locally (`runLocal: true`).  
+This removes the limitations from above, but know you are running within the sandbox of the browser.  
+Local expressions are perfect for fast string manipulations or temporary manipulations.
