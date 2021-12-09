@@ -56,3 +56,13 @@ And know that you can always use placeholders in the expressions
 
 ```
 **Important** : Some function can be asynchronous (like rest calls), make sure you use async and await to wait for the results so that the javascript-eval() function waits a proper result.
+
+#### Local expressions
+What are local expressions good for ?  
+
+ * Serverside expressions can not be multiline
+ * Serverside expressions cannot contain brackets `()`, unless they are from the `fn.` functions library
+
+But sometimes we need simple expressions like .replace() or .toUpperCase(), or other non-data-fetching-related manipulations.  
+That is a perfect fit for running them locally.  
+Just add the property : `runLocal: true`
