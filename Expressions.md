@@ -4,7 +4,7 @@ They can either fill an expression field, but can also populate your dropdown bo
 > Expressions are limited for security reasons, when run on the server side
 > [Read more about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 
-> Expressions can be run on the client side by adding the propertye `runLocal: true`
+> Expressions can be run on the client side by adding the property `runLocal: true`
 > This is faster and it does not have the restrictions like expressions on serverside.
 > Local expressions are interesting for temporary processing or filtering
 
