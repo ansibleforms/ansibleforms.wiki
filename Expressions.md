@@ -1,7 +1,7 @@
 You can use javascript expressions to generate extravars, like object-arrays.  
 They can either fill an expression field, but can also populate your dropdown boxes (query field).
 
-> Expressions are limited for security reasons  
+> Expressions are limited for security reasons, when run on the server side
 > [Read more about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 
 #### Advanced functions
