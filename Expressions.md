@@ -69,5 +69,5 @@ Just add the property : `runLocal: true`.
 
 #### Are expressions dangerous ?
 Well, all automation code is at some level dangerous.  
-It's up to the architect of course.  But note that server side expressions are limited and client side expressions are sandboxed within the browser, and the browser only leverages the api's, just like are are capable by using them from an external script.  
+It's up to the architect of course.  But note that server side expressions are limited and client side expressions are sandboxed within the browser, and the browser only leverages the api's, just like use them from an external script.  (api-docs, remember ?)
 So it always comes down to : know what you are doing and double, triple test everything.
