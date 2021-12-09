@@ -30,6 +30,7 @@ If you set the property to true, the value of the field will be replaced with a 
       name: credential3
       query: "SELECT name,description FROM AnsibleForms.credentials"  # create dropdownbox with stored credentials
       label: Credential 3
+      asCredential: true
 ```
 The above credentials are now available in the playbook like this :
 ```yaml
