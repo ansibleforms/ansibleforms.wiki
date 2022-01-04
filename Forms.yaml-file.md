@@ -110,6 +110,20 @@ The properties are self explanatory.
     icon: user
     help: A help message
 ```
+
+*String Validations : *
+* minLength
+* maxLength
+* regex : 
+  * expression : regex-string
+  * description : optional error description (must match...)
+* notIn :
+  * field : another "array" field (query or expression)
+  * description : optional error description (must not be in list ...)
+* in :
+  * field : another "array" field (query or expression)
+  * description : optional error description (must be in list ...)  
+  
 ### Number field
 ```yaml
   - type: number
