@@ -111,7 +111,7 @@ The properties are self explanatory.
     help: A help message
 ```
 
-*String Validations : *
+** String Validations : **
 * minLength
 * maxLength
 * regex : 
