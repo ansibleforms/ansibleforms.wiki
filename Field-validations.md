@@ -1,11 +1,12 @@
 You can add multiple field validations on a field.  
 
-* **required** : available for all fieldtypes
+* **required** : available for all fieldtypes (even checkbox)
 * **minValue** : Numeric fields
 * **maxValue** : Numeric fields
 * **minLength** : Text & Password fields
 * **maxLength** : Text & Password fields
 * **regex** : Text & Password fields
+* **sameAs** : Text & Password fields / Ideal to verify input
 * **notIn** : Text & Password fields
 * **in** : Text & Password fields
 
