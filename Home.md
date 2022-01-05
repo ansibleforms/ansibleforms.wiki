@@ -7,3 +7,5 @@ The ansibleforms application can be tuned in 3 ways
 * [**The GUI**](https://github.com/ansibleguy76/ansibleforms/wiki/GUI)
 
 For all security concerns and questions [go here](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns)
+
+[[https://github.com/ansibleguy76/ansibleforms/blob/main/wiki/ko-fi.png]](https://ko-fi.com/ansibleguy)
