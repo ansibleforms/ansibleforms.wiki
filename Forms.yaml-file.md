@@ -42,7 +42,7 @@ roles:
 A form object describes a form.
 ### Ansible form
 ```yaml
-# an exaple
+# an example
 forms:
   - name: Create a vm
     roles:                                         # reference to roles defined earlier
@@ -51,6 +51,7 @@ forms:
     help: |
       This Form creates a virtual machine.  it will connect to `vcenter`.  This help is Markdown
       so you can use **markdown** markup to highlight __certain words__.
+    showHelp: true                                 # show help on load
     icon: computer                                 # a font awesome icon
     categories:                                    # reference to categories defined earlier
     - Demo
@@ -68,7 +69,8 @@ forms:
     roles:                                         # reference to roles defined earlier
     - vmware
     description: Delete a virtual machine
-    help: This Form deletes a virtual machine.  
+    help: This Form deletes a virtual machine.
+    showHelp: true                                 # show help on load
     image: https://picsum.photos/64                # an image url (can be base64)
     categories:                                    # reference to categories defined earlier
     - Demo
@@ -104,7 +106,7 @@ The properties are self explanatory.
     required: true
     minLength: 4
     maxLength: 10
-    regex: 
+    regex:
       expression: "^[a-zA-Z]*$"
       description: Must be alpha numeric
     icon: user
@@ -114,7 +116,7 @@ The properties are self explanatory.
 **String Validations :**
 * minLength
 * maxLength
-* regex : 
+* regex :
   * expression : regex-string
   * description : optional error description (must match...)
 * notIn :
@@ -122,8 +124,8 @@ The properties are self explanatory.
   * description : optional error description (must not be in list ...)
 * in :
   * field : another "array" field (query or expression)
-  * description : optional error description (must be in list ...)  
-  
+  * description : optional error description (must be in list ...)
+
 ### Number field
 ```yaml
   - type: number
@@ -258,15 +260,15 @@ A table field allows you to manually add multi object arrays.
 ### query field (aka dynamic dropdown box)
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.
-* **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.  
+* **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.
 * **expression** : you can use the `expression` property to create data.  in this case the output of the expression can be :
     * **single item** : a single item like a string, integer, ...
     * **array of items** : an array of strings, integers, ...
     * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
     * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
 
-The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.  
-[Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)  
+The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.
+[Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
 You can run the expression locally in the browser for simple expressions.  This is faster and there is no limitation on the expression.
@@ -285,7 +287,7 @@ You can run the expression locally in the browser for simple expressions.  This 
 
 ```yaml
   - type: query
-    dbConfig: 
+    dbConfig:
       name: CONN1
       type: mysql   // options are mysql, mssql and postgres
     query: select name from cmdb.city
@@ -310,15 +312,15 @@ You can run the expression locally in the browser for simple expressions.  This 
     - title
 ```
 ### Expression field
-The expression field is always a **read-only** field.  
-The expression can hold any type of information, array, objects, ...  And the output will takeover the information.  
-However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.  
-The expression itself is pure javascript.  
+The expression field is always a **read-only** field.
+The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
+However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
+The expression itself is pure javascript.
 
-> But for security reasons not everything is allowed  
+> But for security reasons not everything is allowed
 > [Read more about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 
-You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.  
+You can extend the functions with your own in the `default.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve all kinds of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
 ```yaml
   - type: number
@@ -347,5 +349,3 @@ This allows you to retrieve all kinds of data, whether it's reading a file or ac
     label: The number PI
     expression: Math.PI                   # reference anything javascript has to offer out of the box
 ```
-
-
