@@ -59,6 +59,8 @@ forms:
     tileClass: has-background-success-light        # a bulma background color style (https://bulma.io)
     playbook: playbook_vm.yml                      # playbook to launch (only if type = ansible)
     inventory: inventory.yml                       # optional ansible inventory file
+    check: false                                   # run in checkmode or not
+    diff: false                                    # show differences
     tags: vm,create                                # optional ansible tags (comma separated)
     type: ansible                                  # type is awx or ansible
     fields:                                        # list of field objects
@@ -78,6 +80,8 @@ forms:
     tileClass: has-background-danger               # a bulma background color style (https://bulma.io)
     template: remove_vm                            # template to launch (only if type = awx)
     inventory: inventory.yml                       # optional ansible inventory file
+    check: false                                   # run in checkmode or not
+    diff: false                                    # show differences
     tags: vm,delete                                # optional ansible tags (comma separated)
     type: awx                                      # type is awx or ansible
     fields:                                        # list of field objects
