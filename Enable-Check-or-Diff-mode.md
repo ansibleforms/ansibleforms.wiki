@@ -2,6 +2,6 @@ To run a playbook in check and/or diff mode you can add the form properties `che
 You can also add this functionality with a boolean field (expression resolving to true/false or a checkbox).  
 
 The names of these fields must be :
-* __check__
-* __diff__
+* \_\_check\_\_
+* \_\_diff\_\_
 
