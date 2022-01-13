@@ -60,4 +60,4 @@ Using query fields you can set default to
 * **array** : an array of strings (same a string, but can select multiple items)
 
 ### Sticky option
-Using the property `sticky` and set it to true
+Using the property `sticky` and setting it to true, will make the selection-table permanent and remove the dropdown functionality.
