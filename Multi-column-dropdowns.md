@@ -51,13 +51,12 @@ an array of columns to show in the dropdown
     model: cmdb.datacenter
     group: CMDB
 ```
-### Default values
+#### Default values
 Using query fields you can set default to
 * **\_\_auto\_\_** : first item is selected
 * **\_\_all\_\_** : all items are selected
 * **\_\_none\_\_** : no item is selected
 * **string** : a string value (selects based on the value of valueColumn or the first column (if valueColumn is not defined)
 * **array** : an array of strings (same a string, but can select multiple items)
-
-### Sticky option
+#### Sticky option
 Using the property `sticky` and setting it to true, will make the selection-table permanent and remove the dropdown functionality.
