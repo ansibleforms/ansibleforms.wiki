@@ -147,15 +147,6 @@ But sometimes we need simple expressions like .replace() or .toUpperCase(), or o
 That is a perfect fit for running them locally.  
 Just add the property : `runLocal: true`.  
 
-### Database query expressions
-Using the query and dbConfig property, you can also query database from database.  
-```
-   dbConfig: 
-      name: NAME_OF_DATABASE_CONFIG_CREDENTIALS
-      type: mysql|mssql|postgres|mongodb
-   query: "SELECT * FROM ..."
-```
-
 ### Are expressions dangerous ?
 Well, all automation code is at some level dangerous.  
 It's up to the architect of course.  But note that server side expressions are limited and client side expressions are sandboxed within the browser, and the browser only leverages the api's, just like use them from an external script.  (api-docs, remember ?)
