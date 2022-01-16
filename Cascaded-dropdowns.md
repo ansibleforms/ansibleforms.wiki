@@ -1,4 +1,4 @@
-Using the `$(fieldname)` placeholders you can create cascaded dropdown fields
+Using the `$(fieldname)` placeholders you can create cascaded dropdown fields.  The placeholder can be used in a `query` or `expression` field using the `query` or `expression` property.
 The example below will show datacenters that below the selected city.  You can play with the property `placeholderColumn` on a query field to control the column that hold that placeholder value.  A placeholder can also reference a column using the `$(record.column)` notation.
 ```yaml
   - type: query
