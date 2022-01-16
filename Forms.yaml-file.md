@@ -320,8 +320,8 @@ The expression field is by default a **read-only** field.  Only the property `ed
 The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
 However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
 The expression field can be used in 2 ways.
-* **database query** : you can use the `query` and `dbConfig` property to query a mysql, mssql server, postgres or mongodb.
-* **expression** : you can use the `expression` property to create data.  in this case the output of the expression can be :
+* **[database query](https://github.com/ansibleguy76/ansibleforms/wiki/Database+Query)** : you can use the `query` and `dbConfig` property to query a mysql, mssql server, postgres or mongodb.
+* **[expression](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)** : you can use the `expression` property to create data.  in this case the output of the expression can be :
     * **single item** : a single item like a string, integer, ...
     * **array of items** : an array of strings, integers, ...
     * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
