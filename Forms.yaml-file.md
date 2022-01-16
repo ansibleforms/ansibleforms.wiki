@@ -316,7 +316,7 @@ You can run the expression locally in the browser for simple expressions.  This 
     - title
 ```
 ### Expression field
-The expression field is always a **read-only** field.
+The expression field is by default a **read-only** field.  Only the property `editable` can make the field writable.  
 The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
 However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
 The expression itself is pure javascript.
@@ -353,3 +353,13 @@ This allows you to retrieve all kinds of data, whether it's reading a file or ac
     label: The number PI
     expression: Math.PI                   # reference anything javascript has to offer out of the box
 ```
+
+#### Editable expresssion
+You want to overwrite the value of an expression ?  
+Add the property `editable` and set it to `true`.  
+This only works if the expression is at that moment a string.  
+A edit pencil will appear.  
+
+#### Allow incomplete
+If your expression cannot be resolved, by the default the form will not validate.  
+If you want to allow to validate the form, eventhough the expression is not complete, use the `ignoreIncomplete` property.
