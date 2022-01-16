@@ -131,6 +131,12 @@ The sorting object can have multiple forms, for example :
 * `{'':{}}` : a special case for sorting a flat array which has no headername (properties)
 * `{'':{direction:'desc'}}` : sort a flat array descending
 
+### Editable expresssion
+You want to overwrite the value of an expression ?  
+Add the property `editable` and set it to `true`.  
+This only works if the expression is at that moment a string.  
+A edit pencil will appear.  
+
 ### Local expressions
 What are local expressions good for ?  
 
