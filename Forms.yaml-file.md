@@ -264,18 +264,26 @@ A table field allows you to manually add multi object arrays.
 ### query field (aka dynamic dropdown box)
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.
-* **database query** : you can use the `query` and `dbConfig` property to query a mysql or mssql server.
-* **expression** : you can use the `expression` property to create data.  in this case the output of the expression can be :
+* **[database query](https://github.com/ansibleguy76/ansibleforms/wiki/Database+Queries)** : you can use the `query` and `dbConfig` property to query a mysql, mssql server, postgres or mongodb.
+* **[expression](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)** : you can use the `expression` property to create data.  in this case the output of the expression can be :
     * **single item** : a single item like a string, integer, ...
     * **array of items** : an array of strings, integers, ...
     * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
-    * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
+    * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]  
+
+The expression itself is pure javascript.
+
+> But for security reasons not everything is allowed
+> [Read more about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 
 The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.
 [Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 You can extend the functions with your own in the `custom.js` file.  You can have synchronous and asynchronous functions.
 This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
 You can run the expression locally in the browser for simple expressions.  This is faster and there is no limitation on the expression.
+
+Advanced helper functions are available to query from rest for example.  
+[Read more about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)
 
 *Extra Options:*
 * **multiple** : allow multiple/output array format
@@ -320,20 +328,22 @@ The expression field is by default a **read-only** field.  Only the property `ed
 The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
 However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
 The expression field can be used in 2 ways.
-* **[database query](https://github.com/ansibleguy76/ansibleforms/wiki/Database+Query)** : you can use the `query` and `dbConfig` property to query a mysql, mssql server, postgres or mongodb.
+* **[database query](https://github.com/ansibleguy76/ansibleforms/wiki/Database+Queries)** : you can use the `query` and `dbConfig` property to query a mysql, mssql server, postgres or mongodb.
 * **[expression](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)** : you can use the `expression` property to create data.  in this case the output of the expression can be :
     * **single item** : a single item like a string, integer, ...
     * **array of items** : an array of strings, integers, ...
     * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
-    * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]
-The expression itself is pure javascript.
+    * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]  
 
-> But for security reasons not everything is allowed
-> [Read more about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
+The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.
+[Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
+You can extend the functions with your own in the `custom.js` file.  You can have synchronous and asynchronous functions.
+This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
+You can run the expression locally in the browser for simple expressions.  This is faster and there is no limitation on the expression.
 
-Advanced helper functions are available to query from rest for example.  [Read more about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)
-You can extend the functions with your own in the `custom.js` file, which is loaded as `fnc`.  You can have synchronous and asynchronous functions.
-This allows you to retrieve all kinds of data, whether it's reading a file or accessing a rest-api, or querying a foreign database or manipulates data coming from other fields.
+Advanced helper functions are available to query from rest for example.  
+[Read more about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)  
+
 ```yaml
   - type: number
     name: numberfield
@@ -353,7 +363,7 @@ This allows you to retrieve all kinds of data, whether it's reading a file or ac
     name: multiply
     label: Multiply Example
     default: false
-    expression: fn.fnMyCustomFunction()      # a custom function can be used, but it must be written in the default.js
+    expression: fnc.fnMyCustomFunction()      # a custom function can be used, but it must be written in the custom.js
   - type: expression
     hide: false
     name: pi
