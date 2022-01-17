@@ -21,7 +21,7 @@ categories:
   icon: trash-alt
 ```
 ## Role object
-A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with `local/` or `ldap/`.  The role "public" with an empty "groups" array is mandatory to allow public access.
+A role has a name and a list of groups.  The idea is to create Role Base ACcess (RBAC).  The groups can either be local or ldap, and thus start with `local/` or `ldap/`.  The role `public` with an empty "groups" array is mandatory to allow public access.  The role `admin` with the `local/admins` is mandatory to allow admin access.
 ```yaml
 # an example
 roles:
