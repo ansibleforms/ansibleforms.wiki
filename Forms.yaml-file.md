@@ -161,7 +161,7 @@ The properties are self explanatory.
     sameAs: mypassword       # sameas-validation : value must be the same as the field 'password'
     icon: lock
 ```
-### enum field
+### Enum field
 The enum field is a simple predefined dropdown.  You can easily replace it with the expression-based query-field.
 ```yaml
   - type: enum
@@ -173,7 +173,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
     - netherlands
     required: true
 ```
-### multi enum field
+### Multi enum field
 ```yaml
   - type: enum
     name: languages
@@ -193,7 +193,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
     icon: flag
     help: You can select multiple languages if you want !
 ```
-### radio field
+### Radio field
 ```yaml
   - type: radio
     name: linuxfavourite
@@ -206,7 +206,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
     default: CentOS
     required: true
 ```
-### checkbox field
+### Checkbox field
 ```yaml
   - type: checkbox
     name: areyousure
@@ -214,7 +214,7 @@ The enum field is a simple predefined dropdown.  You can easily replace it with 
     default: false
     placeholder: are you sure?
 ```
-### table field
+### Table field
 A table field allows you to manually add multi object arrays.
 ```yaml
   - type: table
@@ -261,25 +261,22 @@ A table field allows you to manually add multi object arrays.
         required: true
         default: true
 ```
-### query field (aka dynamic dropdown box)
+### Query field (aka dynamic enum)
 The query field will create a powerfull dropdown box with multi-column and multiselect capabilities.
 The query field can be used in 2 ways.
 * **[database query](https://github.com/ansibleguy76/ansibleforms/wiki/Database+Queries)** : you can use the `query` and `dbConfig` property to query a mysql, mssql server, postgres or mongodb.
 * **[expression](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)** : you can use the `expression` property to create data.  in this case the output of the expression can be :
     * **single item** : a single item like a string, integer, ...
     * **array of items** : an array of strings, integers, ...
-    * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
+    * **object** : a single 1-dimensional javascript object like {"name":"ansibleforms","description":"is awesome"}
     * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]  
 
 The expression itself is pure javascript.
 
-> But for security reasons not everything is allowed
-> [Read more about expressions and security](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
-
 The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.
 [Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
 You can extend the functions with your own in the `custom.js` file.  You can have synchronous and asynchronous functions.
-This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, or querying a foreign database.
+This allows you to retrieve any kind of data, whether it's reading a file or accessing a rest-api, ....
 You can run the expression locally in the browser for simple expressions.  This is faster and there is no limitation on the expression.
 
 Advanced helper functions are available to query from rest for example.  
@@ -288,14 +285,17 @@ Advanced helper functions are available to query from rest for example.
 *Extra Options:*
 * **multiple** : allow multiple/output array format
 * **default** : see more info in the section "Default values"
-* **outputObject** : exports the full record objects
+* **outputObject** : exports the full record objects as extraVars
 * **noOutput** : prevent exporting
 * **valueColumn** : see more info the section about columns
 * **placeholderColumn** : see more info the section about columns
 * **previewColumn** : see more info the section about columns
 * **columns** : see more info the section about columns
+* **pctColumns**: visualize percentage values for certain columns
 * **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 * **runLocal** : run the expression locally
+* **sticky**: fixed table layout, now more dropdown
+
 
 ```yaml
   - type: query
@@ -324,16 +324,12 @@ Advanced helper functions are available to query from rest for example.
     - title
 ```
 ### Expression field
-The expression field is by default a **read-only** field.  Only the property `editable` can make the field writable.  
+The expression field is by default a **read-only** field.  But the property `editable` can make the field writable.  
 The expression can hold any type of information, array, objects, ...  And the output will takeover the information.
-However, the expression field will only try to visualize the content as a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
+However, the expression field will only try to visualize the content of a string.  Of course you can choose to hide the expression field at all times, using the `hide`-property.
 The expression field can be used in 2 ways.
 * **[database query](https://github.com/ansibleguy76/ansibleforms/wiki/Database+Queries)** : you can use the `query` and `dbConfig` property to query a mysql, mssql server, postgres or mongodb.
-* **[expression](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)** : you can use the `expression` property to create data.  in this case the output of the expression can be :
-    * **single item** : a single item like a string, integer, ...
-    * **array of items** : an array of strings, integers, ...
-    * **object** : a single javascript object like {"name":"ansibleforms","description":"is awesome"}
-    * **array** of objects : an array of objects like [{"name":"ansibleforms","description":"is awesome"},{"name":"ansibleguy","description":"is the best"}]  
+* **[expression](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)** : you can use the `expression` property to create or retrieve data.  in this case the output of the expression can be any type.
 
 The expression itself is **pure javascript**.  You can do inline javascript or you can use a function.
 [Read more on security concerns about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns#expressions)
@@ -343,6 +339,14 @@ You can run the expression locally in the browser for simple expressions.  This 
 
 Advanced helper functions are available to query from rest for example.  
 [Read more about expressions](https://github.com/ansibleguy76/ansibleforms/wiki/Expressions)  
+
+*Extra Options:*
+* **noOutput** : prevent exporting
+* **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
+* **runLocal** : run the expression locally
+* **editable** : will convert to text-field and allow overwrite
+
+All text validation properties are possible.
 
 ```yaml
   - type: number
