@@ -117,6 +117,10 @@ The properties are self explanatory.
     help: A help message
 ```
 
+**Responsiveness : **
+By default the field triggers as changed (for cascading expressions), when focus is lost.  
+However, you can add responsiveness whilst typing by add property `keydown: true`
+
 **String Validations :**
 * minLength
 * maxLength
@@ -296,6 +300,8 @@ Advanced helper functions are available to query from rest for example.
 * **runLocal** : run the expression locally
 * **sticky**: fixed table layout, now more dropdown
 
+**Filtering : **  
+You can just start typing when on a query field, filtering will happen automatically.
 
 ```yaml
   - type: query
@@ -342,6 +348,7 @@ Advanced helper functions are available to query from rest for example.
 
 *Extra Options:*
 * **noOutput** : prevent exporting
+* **default** : a default value in case the expression is undefined (or hidden due to dependencies)
 * **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 * **runLocal** : run the expression locally
 * **editable** : will convert to text-field and allow overwrite
