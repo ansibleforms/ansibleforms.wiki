@@ -9,6 +9,8 @@ is used as preview on the dropdown box
 is used for replacing $(field) placeholders
 #### pctColumns property
 is used to visually show percent progress
+#### filterColumns property
+is used to for filtering
 
 **The placeholderColumn can be replaced by referencing the column in the placeholder using a "dot"-notation like `$(city.id)`**
 #### columns property
