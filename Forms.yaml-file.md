@@ -291,11 +291,12 @@ Advanced helper functions are available to query from rest for example.
 * **default** : see more info in the section "Default values"
 * **outputObject** : exports the full record objects as extraVars
 * **noOutput** : prevent exporting
-* **valueColumn** : see more info the section about columns
-* **placeholderColumn** : see more info the section about columns
-* **previewColumn** : see more info the section about columns
-* **columns** : see more info the section about columns
-* **pctColumns**: visualize percentage values for certain columns
+* **valueColumn** : [see more info the section about columns](https://github.com/ansibleguy76/ansibleforms/wiki/Multi-column-dropdowns)
+* **placeholderColumn** : [see more info the section about columns](https://github.com/ansibleguy76/ansibleforms/wiki/Multi-column-dropdowns)
+* **previewColumn** : [see more info the section about columns](https://github.com/ansibleguy76/ansibleforms/wiki/Multi-column-dropdowns)
+* **columns** : [see more info the section about columns](https://github.com/ansibleguy76/ansibleforms/wiki/Multi-column-dropdowns)
+* **pctColumns**: [see more info the section about columns](https://github.com/ansibleguy76/ansibleforms/wiki/Multi-column-dropdowns)
+* **filterColumns**: [see more info the section about columns](https://github.com/ansibleguy76/ansibleforms/wiki/Multi-column-dropdowns)
 * **ignoreIncomplete** : Do not add a dependency on the placeholder fields, but assume the expression can handle "undefined" values.
 * **runLocal** : run the expression locally
 * **sticky**: fixed table layout, now more dropdown
