@@ -1,4 +1,4 @@
-Welcome to the ansibleforms wiki!
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/S6S87SJVW)
 
 ## Tuning the app
 The ansibleforms application can be tuned using [**environment variables**](https://github.com/ansibleguy76/ansibleforms/wiki/0.-Environment-variables)   
@@ -17,5 +17,4 @@ These will be merged with the base file.
   
 ## Security
 For all security concerns and questions [go here](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns)
-  
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/S6S87SJVW)
+
