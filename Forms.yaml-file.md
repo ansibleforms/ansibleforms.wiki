@@ -96,7 +96,7 @@ Currently the following fields are supported :
 * **Radio**      : a list of radiobutton options
 * **Enum**       : a dropdown box of predefined values
 * **Query**      : a dropdown box based on SQL query or Javascript expression
-* **Expression** : a javascript expression
+* **Expression** : an SQL query or javascript expression
 
 The properties are self explanatory.
 
@@ -118,8 +118,8 @@ The properties are self explanatory.
 ```
 
 **Responsiveness : **
-By default the field triggers as changed (for cascading expressions), when focus is lost.  
-However, you can add responsiveness whilst typing by add property `keydown: true`
+By default the field triggers a changed (for cascading expressions) when focus is lost.  
+However, you can add responsiveness whilst typing by adding the property `keydown: true`
 
 **String Validations :**
 * minLength
