@@ -9,7 +9,7 @@ These will be merged with the base file.
 * [**The forms.yaml**](https://github.com/ansibleguy76/ansibleforms/wiki/1.-Forms.yaml-file)  
 * [**Form fields**](https://github.com/ansibleguy76/ansibleforms/wiki/1.1.-Formfields)  
   
-**More info**
+**More info**  
 [**See screenshots**](https://github.com/ansibleguy76/ansibleforms/wiki/2.-Screenshot)  
 [**Frequently Asked Questions**](https://github.com/ansibleguy76/ansibleforms/wiki/3.-FAQ)  
   
