@@ -6,8 +6,8 @@ The ansibleforms application can be tuned using [**environment variables**](http
 ## The forms
 The forms itself are defined in **one or more yaml files**.  
 A base `forms.yaml` file is mandatory (containing categories, roles and forms).  
-To make it more granular, a subdirectory `forms` can be added with more yaml files.  
-These will be merged with the base file.  
+To make it more granular, a subdirectory `/forms` can be added with more yaml files.  
+All yaml's will be merged into one when loaded.  
   
 * [**The forms.yaml**](https://github.com/ansibleguy76/ansibleforms/wiki/1.-Forms.yaml-file)  
 * [**Form fields**](https://github.com/ansibleguy76/ansibleforms/wiki/1.1.-Formfields)  
