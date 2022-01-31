@@ -1,3 +1,14 @@
+A field object describes a field in a form.  Depending on the field element and type, a few properties are required other optional.
+Currently the following fields are supported :
+* **Text**       : a text field
+* **Number**     : a numeric field
+* **Password**   : a password field
+* **Checkbox**   : a checkbox field (true/false)
+* **Radio**      : a list of radiobutton options
+* **Enum**       : a dropdown box of predefined values
+* **Query**      : a dropdown box based on SQL query or Javascript expression
+* **Expression** : an SQL query or javascript expression
+
 ## Text field
 ```yaml
   - type: text
