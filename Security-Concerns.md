@@ -28,3 +28,6 @@ Security first !  To avoid code injections the expression is sanitized
 You can choose to run expressions locally (`runLocal: true`).  
 This removes the limitations from above, but know you are running within the sandbox of the browser.  
 Local expressions are perfect for fast string manipulations or temporary manipulations.
+
+### Logging
+When evaluating expressions and queries, the query or expression and the returning results can be logged in the backend.  Use the field-property `noLog: true` to disable logging for these fields.
