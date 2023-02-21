@@ -1,3 +1,21 @@
+Ansible Forms can be tuned in 2 ways :  
+* Environment variables
+* Integrated database settings
+
+Environment variables are variables that can be setting during the setup of the application.  
+They are stored on the underlying solution (Docker, Kubernetes, PM2, ...)  
+  
+Each solution has a way op passing a number of variables to the application.  
+  
+Examples are :
+* Enable HTTPS
+* HTPP Port number
+* Database connection settings (required !)
+* Security settings
+* ...
+  
+Most of the environment variables are optional and have built-in defaults, but a few are mandatory (database connection)
+
 These are the environment variables required for the AnsibleForms node.js application
 ```ini
 # default node variables
@@ -10,6 +28,14 @@ These are the environment variables required for the AnsibleForms node.js applic
 # so it can be externalized in case this app is containerized
 # FORMS_PATH=/srv/apps/ansibleforms/server/persistent/forms.yaml
 
+# When saving forms in the designer, backups are made, you can choose where they are save and how long they are kept
+# FORMS_BACKUP_PATH=/srv/apps/ansibleforms/server/persistent/forms_backup
+# OLD_BACKUP_DAYS=60
+
+# The azure oAuth2 login uri, should be static, but in case if ever changes
+# AZURE_OAUTH2_LOGIN_URI=https://login.microsoftonline.com
+# AZURE_GRAPH_URI=https://graph.micrsoft.com
+
 # enable/disable the designer
 # SHOW_DESIGNER=1
 
@@ -18,7 +44,7 @@ These are the environment variables required for the AnsibleForms node.js applic
 # LOG_LEVEL=notice
 # LOG_PATH=/srv/apps/ansibleforms/server/persistent/logs
 # LOG_CONSOLE_LEVEL=debug
-LOG_SYSLOG_HOST=172.16.0.1
+# LOG_SYSLOG_HOST=172.16.0.1
 # LOG_SYSLOG_LEVEL=debug
 # LOG_SYSLOG_PORT=514
 # LOG_SYSLOG_PROTOCOL=udp4,
@@ -48,10 +74,10 @@ LOG_SYSLOG_HOST=172.16.0.1
 # connect to local ansible
 # ANSIBLE_PATH=/srv/apps/ansibleforms/server/persistent/playbooks
 
-# the encryption secret for database encryption
+# the encryption secret for database encryption (recommended !)
 # ENCRYPTION_SECRET=vOVH6sdmpNWjRRIqCc7rdxs01lwHzfr3
 
-# database connection for local user authentication
+# database connection for local user authentication (mandatory !)
 DB_HOST=192.168.0.1
 DB_USER=root
 DB_PASSWORD=MyPassword
