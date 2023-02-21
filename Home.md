@@ -20,3 +20,17 @@ All yaml's will be merged into one when loaded.
 ## Security
 [**For all security concerns and questions**](https://github.com/ansibleguy76/ansibleforms/wiki/Security-Concerns)
 
+## Directory structure
+```
+/persistent_volume/       # your persistent volume (mapped, mounted, claimed, ...)
+    certificates/         # holds the https certificate files
+    forms_backups/        # holds the forms backups
+    forms.yaml            # the master forms yaml file (holding categories, roles, constants and forms
+    forms/                # a subfolder that holds forms grouped together in individual yaml files
+        vmware.yaml       # an example, holding vmware-related forms
+        maintenance.yaml  # an example, holding maintenance-related forms
+    globals.yaml          # optional other yaml file you want to use to load information into your forms
+    logs/                 # the log-file directory
+    playbooks/            # if not using AWX/Tower, this is where your playbooks will be
+    repositories/         # in case you use git repos, you can add them here
+```
