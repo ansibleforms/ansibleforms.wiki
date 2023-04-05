@@ -14,7 +14,7 @@ All yaml's will be merged into one when loaded.
 * [**ALL field properties**](https://github.com/ansibleguy76/ansibleforms/wiki/1.2.-ALL-Field-properties) 
   
 ## More info
-* [**See screenshots**](https://github.com/ansibleguy76/ansibleforms/wiki/2.-Screenshot)  
+* [**See screenshots**](https://github.com/ansibleguy76/ansibleforms/wiki/2.-GUI)  
 * [**Frequently Asked Questions**](https://github.com/ansibleguy76/ansibleforms/wiki/3.-FAQ)  
   
 ## Security
